@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="GunData" format=3 uid="uid://ji2m415tkegn"]
+
+[ext_resource type="Script" uid="uid://b6krkmybythfi" path="res://Resources/GunData.gd" id="1_yj5wi"]
+
+[resource]
+script = ExtResource("1_yj5wi")
+name = &"Pistol"
+metadata/_custom_type_script = "uid://b6krkmybythfi"

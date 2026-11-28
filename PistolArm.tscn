@@ -1,0 +1,60 @@
+[gd_scene format=4 uid="uid://gi8gnpb48iym"]
+
+[ext_resource type="Texture2D" uid="uid://bulq42guxdb7x" path="res://Images/Pistol.png" id="1_3yknp"]
+[ext_resource type="Shader" uid="uid://cadnte8s5ipk7" path="res://addons/lit/shaders/receiver/lit_receiver_fast.gdshader" id="1_f5qex"]
+[ext_resource type="Script" uid="uid://rcngxvs1mje7" path="res://Pistol.gd" id="1_oq81v"]
+[ext_resource type="PackedScene" uid="uid://dhg5gt5uqjnt7" path="res://BasicBullet.tscn" id="2_hkct4"]
+[ext_resource type="Script" uid="uid://drrhypxeb6nsg" path="res://addons/lit/nodes/lit_sprite_2d.gd" id="3_6c1ob"]
+[ext_resource type="AudioStream" uid="uid://bh11w6j8udt6h" path="res://Audio/Gunshot.mp3" id="5_kp5vy"]
+[ext_resource type="Script" uid="uid://cpa2qb3trjq4k" path="res://addons/lit/nodes/lit_point_light_2d.gd" id="6_kp5vy"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_oq81v"]
+shader = ExtResource("1_f5qex")
+shader_parameter/emissive_strength = 0.0
+shader_parameter/receiver_mask = 1
+shader_parameter/receiver_z = 0
+shader_parameter/receiver_layer = 0
+shader_parameter/self_shadow = false
+shader_parameter/self_rect_count = 0
+shader_parameter/self_rects = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/specular_strength = 0.5
+shader_parameter/specular_k = 32.0
+shader_parameter/has_specular_map = false
+shader_parameter/metallic_value = 0.0
+shader_parameter/roughness_value = 1.0
+shader_parameter/shadow_steps = 64
+shader_parameter/shadow_min_step = 0.2
+shader_parameter/shadow_ramp = 0.0
+shader_parameter/directional_horizontal_scale = 32.0
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_kp5vy"]
+diffuse_texture = ExtResource("1_3yknp")
+
+[node name="Node2D" type="Node2D" unique_id=249053257]
+z_index = 1
+script = ExtResource("1_oq81v")
+bullet_scene = ExtResource("2_hkct4")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=748523878]
+material = SubResource("ShaderMaterial_oq81v")
+texture = SubResource("CanvasTexture_kp5vy")
+script = ExtResource("3_6c1ob")
+lit_version = "1.1.7"
+
+[node name="GunSounds" type="AudioStreamPlayer" parent="." unique_id=262058064]
+stream = ExtResource("5_kp5vy")
+max_polyphony = 50
+
+[node name="LitDirectionalLight2D" type="Node2D" parent="." unique_id=927184544]
+light_mask = 3
+position = Vector2(0, 23)
+rotation = 1.5707964
+skew = 0.7941248
+script = ExtResource("6_kp5vy")
+lit_version = "1.1.7"
+color = Color(1, 0.72113544, 0.5519307, 1)
+energy = 0.0
+metadata/_custom_type_script = "uid://cpa2qb3trjq4k"
+
+[node name="BulletSpawnPosition" type="Node2D" parent="." unique_id=1618825523]
+position = Vector2(0, 23)

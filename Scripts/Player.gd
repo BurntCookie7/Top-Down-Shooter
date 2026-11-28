@@ -1,22 +1,24 @@
 extends CharacterBody2D
-@onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var sprites: Node2D = $Sprites
 @onready var collision: CollisionShape2D = $CollisionShape2D
-@onready var muzzle_flash: LitPointLight2D = $AnimatedSprite2D/LitDirectionalLight2D
 @onready var camera: Camera2D = $Camera2D
 @onready var bullet_spawn_position: Node2D = $AnimatedSprite2D/BulletSpawnPosition
 @onready var gun_sounds: AudioStreamPlayer = $AnimatedSprite2D/GunSounds
 @onready var grenade_spawn_position: Node2D = $AnimatedSprite2D/GrenadeSpawnPosition
 @onready var death_screen: Control = $"../CanvasLayer/DeathScreen"
 @onready var consumable_duration: Timer = $ConsumableDuration
+@onready var gun_holder: Node2D = $Gun
+@onready var gun = gun_holder.get_child(0)
 
 @export var Stats: PlayerStats
-@export var bullet_scene: PackedScene = null
 var shake_strength = 0.0
 enum Control_Mode{Mouse_Turn, Key_Turn}
 @export var SPEED = 150.0
-@export var TURN_SPEED = 0.02
+@export var TURN_SPEED: float = 0.02
 @export var grenade_throw_strength: float = 1000
 @export var pause_menu: Control
+var reload_sound = preload("res://Audio/Reload.mp3")
+var shot_sound = preload("res://Audio/Gunshot.mp3")
 var hit_color: Color = Color(1.0, 0.0, 0.0, 1.0)
 var reserves: int = 0
 var grenades: int = 3
@@ -31,15 +33,14 @@ var sitting: bool = false
 var current_bench: Node2D = null
 var sitting_position = null
 var aiming: bool = false
-var reload_sound = preload("res://Audio/Reload.mp3")
-var shot_sound = preload("res://Audio/Gunshot.mp3")
 var bullets_shot: int = 1
-var sensitivity: float = Global.turn_sensitivity
 var gems_pulling: Array[Area2D]
 var in_menu: bool = false
 var selection_index: int = 0
 var active_consumable: ConsumableData = null
-var damage_mult: float = 1
+var damage_mult: float = 1.0
+var turn_mult: float = 1.0
+
 
 func _ready() -> void:
 	Global.player = self
@@ -60,22 +61,6 @@ func _input(event: InputEvent) -> void:
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 			get_tree().paused = not get_tree().paused
 
-	if event.is_action_pressed("RightClick") and sitting != true:
-		aiming = true
-	if event.is_action_released("RightClick"):
-		aiming = false
-	if event.is_action_pressed("LeftClick") and aiming and gun_sounds.stream != reload_sound:
-		shoot()
-	if event.is_action_pressed("R") and not (gun_sounds.playing and gun_sounds.stream == reload_sound) and reserves > 0 and ammunition_remaining < max_ammunition:
-		gun_sounds.stream = reload_sound
-		gun_sounds.pitch_scale = 1.0
-		gun_sounds.play()
-		await gun_sounds.finished
-		for i in range(max_ammunition - ammunition_remaining):
-			if ammunition_remaining != max_ammunition and reserves > 0:
-				reserves -= 1
-				ammunition_remaining += 1
-		gun_sounds.stream = shot_sound
 	if event.is_action_pressed("Q") and not event.is_echo():
 		if grenades > 0:
 			spawn_grenade()
@@ -97,7 +82,7 @@ func bench_left():
 	pass
 
 func _process(delta: float) -> void:
-	sensitivity = Global.turn_sensitivity
+	pass
 
 func _physics_process(delta: float) -> void:
 	pull_gems(delta)
@@ -129,11 +114,9 @@ func _physics_process(delta: float) -> void:
 				global_position = sitting_position
 				current_bench.load_upgrades()
 				collision.disabled = true
-
-		
-		
 	if not sitting:
-		rotation += turn_amount * TURN_SPEED * sensitivity
+		#print("turn_amount=", turn_amount, " (", typeof(turn_amount), ")  TURN_SPEED=", TURN_SPEED, " (", typeof(TURN_SPEED), ")  sens=", Global.turn_sensitivity, " (", typeof(Global.turn_sensitivity), ")")
+		rotation += turn_amount * TURN_SPEED * Global.turn_sensitivity * turn_mult
 		turn_amount = 0.0
 		match control_mode:
 			Control_Mode.Mouse_Turn:
@@ -161,32 +144,13 @@ func _physics_process(delta: float) -> void:
 					state = Global.State.STANDING
 					velocity = velocity.move_toward(Vector2.ZERO, SPEED/5)
 				if turn:
-					global_rotation += turn * TURN_SPEED * sensitivity
+					global_rotation += turn * TURN_SPEED * Global.turn_sensitivity
 
 	state_handler()
 	move_and_slide()
-
-func shoot():
-	if ammunition_remaining > 0:
-		muzzle_flash.energy = 1.0
-		await Global.wait(5)
-		muzzle_flash.energy = 0.0
-		gun_sounds.pitch_scale = randf_range(0.9, 1.1)
-		gun_sounds.play()
-		camera_shake(2.0)
-		for i in range(bullets_shot):
-			await Global.wait(1)
-			spawn_bullet()
-		ammunition_remaining -= 1
 		
 func camera_shake(amount: float):
 	shake_strength = max(shake_strength, amount)
-
-func spawn_bullet():
-	var bullet = bullet_scene.instantiate()
-	bullet.rotation_degrees = rotation_degrees
-	get_tree().root.add_child(bullet)
-	bullet.global_position = bullet_spawn_position.global_position
 
 func spawn_grenade() -> void:
 	var grenade = Global.grenade_scene.instantiate()
@@ -207,30 +171,30 @@ func state_handler():
 	match state:
 		Global.State.STANDING:
 			if aiming:
-				sprite.play("StandingAiming")
+				play_anim("StandingAiming")
 			else:
-				sprite.play("Standing")
+				play_anim("Standing")
 			SPEED = 150 * speed_mult
-			sensitivity = Global.turn_sensitivity
+			turn_mult = 1.0
 		Global.State.WALKING:
 			if aiming:
-				sprite.play("WalkingAiming")
+				play_anim("WalkingAiming")
 			else:
-				sprite.play("Walking")
+				play_anim("Walking")
 			SPEED = 150 * speed_mult
-			sensitivity = Global.turn_sensitivity
+			turn_mult = 1.0
 		Global.State.RUNNING:
 			if aiming:
-				sprite.play("RunningAiming")
+				play_anim("RunningAiming")
 			else:
-				sprite.play("Running")
+				play_anim("Running")
 			SPEED = 250 * speed_mult
-			sensitivity *= 1.001
+			turn_mult = 1.1
 		Global.State.SITTING:
 			aiming = false
-			sprite.play("Sitting")
+			play_anim("Sitting")
 			SPEED = 0
-			sensitivity = 0.0
+			turn_mult = 0.0
 			velocity = Vector2.ZERO
 
  
@@ -301,6 +265,10 @@ func finish_bench():
 	else:
 		Global.map_container.load_new_map(Global.map_container.map_cycle[Global.cycle])
 		Global.wins += 1
+
+func play_anim(anim: StringName):
+	for sprite in sprites.get_children():
+		sprite.play(anim)
 
 func pull_gems(delta):
 	for gem in gems_pulling:

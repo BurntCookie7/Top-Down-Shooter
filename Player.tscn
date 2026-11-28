@@ -2,13 +2,14 @@
 
 [ext_resource type="Script" uid="uid://botydpkkw1dcn" path="res://Scripts/Player.gd" id="1_xhfnw"]
 [ext_resource type="Shader" uid="uid://cadnte8s5ipk7" path="res://addons/lit/shaders/receiver/lit_receiver_fast.gdshader" id="2_cxr5p"]
-[ext_resource type="PackedScene" uid="uid://dhg5gt5uqjnt7" path="res://BasicBullet.tscn" id="2_dtqjt"]
 [ext_resource type="Resource" uid="uid://ckiql2hrgs8so" path="res://Resources/PlayerStats.tres" id="2_wi0c6"]
-[ext_resource type="Texture2D" uid="uid://djygua5qlx347" path="res://Images/spritesheet (1).png" id="3_tdg3f"]
+[ext_resource type="PackedScene" uid="uid://7l2pklp66ur5" path="res://ShotgunArm.tscn" id="4_hp6x6"]
 [ext_resource type="Script" uid="uid://ccbrgq2jxmujk" path="res://addons/lit/nodes/lit_animated_sprite_2d.gd" id="5_tdg3f"]
-[ext_resource type="Texture2D" uid="uid://bxu1h2wkc5bwt" path="res://Images/Person Top Down Template Mirrored Aiming.png" id="6_dtqjt"]
-[ext_resource type="Script" uid="uid://cpa2qb3trjq4k" path="res://addons/lit/nodes/lit_point_light_2d.gd" id="6_tdg3f"]
-[ext_resource type="AudioStream" uid="uid://bh11w6j8udt6h" path="res://Audio/Gunshot.mp3" id="8_5ncpa"]
+[ext_resource type="Script" uid="uid://dess3fhujpble" path="res://GunHandler.gd" id="6_dtqjt"]
+[ext_resource type="Texture2D" uid="uid://bq3hux1opt7yf" path="res://Images/Legs.png" id="7_hp6x6"]
+[ext_resource type="Texture2D" uid="uid://bbbsyuqf23stp" path="res://Images/Body.png" id="9_3tkgg"]
+[ext_resource type="PackedScene" uid="uid://gi8gnpb48iym" path="res://PistolArm.tscn" id="9_wi0c6"]
+[ext_resource type="Texture2D" uid="uid://c1wmejiiknh3s" path="res://Images/Head.png" id="10_l6ohk"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_l6ohk"]
 radius = 16.0
@@ -16,6 +17,9 @@ height = 54.0
 
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_yf5fn"]
 polygon = PackedVector2Array(-9, -17, -5, -24, 5, -27, 14, -25, 20, -18, 21, -10, 21, 0, 21, 10, 20, 16, 14, 24, 4, 27, -7, 22, -11, 8, -11, -8)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
+radius = 88.051125
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_dtqjt"]
 shader = ExtResource("2_cxr5p")
@@ -36,60 +40,44 @@ shader_parameter/shadow_min_step = 0.2
 shader_parameter/shadow_ramp = 0.0
 shader_parameter/directional_horizontal_scale = 32.0
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_dtqjt"]
-atlas = ExtResource("3_tdg3f")
-region = Rect2(58, 0, 58, 96)
+[sub_resource type="AtlasTexture" id="AtlasTexture_r3kul"]
+atlas = ExtResource("7_hp6x6")
+region = Rect2(315, 0, 63, 97)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_5ncpa"]
-atlas = ExtResource("3_tdg3f")
-region = Rect2(58, 96, 58, 96)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_wi0c6"]
-atlas = ExtResource("3_tdg3f")
-region = Rect2(0, 0, 58, 96)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_hp6x6"]
-atlas = ExtResource("3_tdg3f")
-region = Rect2(116, 0, 58, 96)
+[sub_resource type="AtlasTexture" id="AtlasTexture_jatw7"]
+atlas = ExtResource("7_hp6x6")
+region = Rect2(252, 0, 63, 97)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_rv870"]
-atlas = ExtResource("6_dtqjt")
-region = Rect2(195, 0, 63, 110)
+atlas = ExtResource("7_hp6x6")
+region = Rect2(126, 0, 63, 97)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_efikj"]
-atlas = ExtResource("6_dtqjt")
-region = Rect2(132, 0, 63, 110)
+atlas = ExtResource("7_hp6x6")
+region = Rect2(0, 0, 63, 97)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_itxgx"]
-atlas = ExtResource("6_dtqjt")
-region = Rect2(6, 0, 63, 110)
+[sub_resource type="AtlasTexture" id="AtlasTexture_wi0c6"]
+atlas = ExtResource("7_hp6x6")
+region = Rect2(63, 0, 63, 97)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_3tkgg"]
-atlas = ExtResource("3_tdg3f")
-region = Rect2(174, 0, 58, 96)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_l6ohk"]
-atlas = ExtResource("3_tdg3f")
-region = Rect2(116, 96, 58, 96)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_cxr5p"]
-atlas = ExtResource("6_dtqjt")
-region = Rect2(195, 22, 63, 88)
+[sub_resource type="AtlasTexture" id="AtlasTexture_hp6x6"]
+atlas = ExtResource("7_hp6x6")
+region = Rect2(378, 0, 63, 97)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_dtqjt")
+"texture": SubResource("AtlasTexture_r3kul")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_5ncpa")
+"texture": SubResource("AtlasTexture_jatw7")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_wi0c6")
+"texture": SubResource("AtlasTexture_rv870")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_hp6x6")
+"texture": SubResource("AtlasTexture_efikj")
 }],
 "loop": 1,
 "name": &"Running",
@@ -97,16 +85,98 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_wi0c6")
+}],
+"loop": 1,
+"name": &"Sitting",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hp6x6")
+}],
+"loop": 1,
+"name": &"Standing",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r3kul")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jatw7")
+}, {
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_rv870")
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_efikj")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_itxgx")
 }],
 "loop": 1,
-"name": &"RunningAiming",
+"name": &"Walking",
+"speed": 3.0
+}]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_itxgx"]
+shader = ExtResource("2_cxr5p")
+shader_parameter/emissive_strength = 0.0
+shader_parameter/receiver_mask = 1
+shader_parameter/receiver_z = 0
+shader_parameter/receiver_layer = 0
+shader_parameter/self_shadow = false
+shader_parameter/self_rect_count = 0
+shader_parameter/self_rects = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/specular_strength = 0.5
+shader_parameter/specular_k = 32.0
+shader_parameter/has_specular_map = false
+shader_parameter/metallic_value = 0.0
+shader_parameter/roughness_value = 1.0
+shader_parameter/shadow_steps = 64
+shader_parameter/shadow_min_step = 0.2
+shader_parameter/shadow_ramp = 0.0
+shader_parameter/directional_horizontal_scale = 32.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cgsek"]
+atlas = ExtResource("9_3tkgg")
+region = Rect2(315, 0, 63, 97)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0pi4m"]
+atlas = ExtResource("9_3tkgg")
+region = Rect2(252, 0, 63, 97)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sg6sq"]
+atlas = ExtResource("9_3tkgg")
+region = Rect2(126, 0, 63, 97)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h84ma"]
+atlas = ExtResource("9_3tkgg")
+region = Rect2(0, 0, 63, 97)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3tkgg"]
+atlas = ExtResource("9_3tkgg")
+region = Rect2(63, 0, 63, 97)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l6ohk"]
+atlas = ExtResource("9_3tkgg")
+region = Rect2(189, 0, 63, 97)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_47wu6"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cgsek")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0pi4m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sg6sq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h84ma")
+}],
+"loop": 1,
+"name": &"Running",
 "speed": 5.0
 }, {
 "frames": [{
@@ -127,46 +197,98 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_cxr5p")
-}],
-"loop": 1,
-"name": &"StandingAiming",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_dtqjt")
+"texture": SubResource("AtlasTexture_cgsek")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_5ncpa")
+"texture": SubResource("AtlasTexture_0pi4m")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_wi0c6")
+"texture": SubResource("AtlasTexture_sg6sq")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_hp6x6")
+"texture": SubResource("AtlasTexture_h84ma")
 }],
 "loop": 1,
 "name": &"Walking",
 "speed": 3.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2n1s8"]
+atlas = ExtResource("10_l6ohk")
+region = Rect2(315, 0, 63, 97)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3vjad"]
+atlas = ExtResource("10_l6ohk")
+region = Rect2(252, 0, 63, 97)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yt0h1"]
+atlas = ExtResource("10_l6ohk")
+region = Rect2(126, 0, 63, 97)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vd78s"]
+atlas = ExtResource("10_l6ohk")
+region = Rect2(0, 0, 63, 97)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oudfo"]
+atlas = ExtResource("10_l6ohk")
+region = Rect2(63, 0, 63, 97)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d6rpx"]
+atlas = ExtResource("10_l6ohk")
+region = Rect2(189, 0, 63, 97)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_yf5fn"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2n1s8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3vjad")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yt0h1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vd78s")
+}],
+"loop": 1,
+"name": &"Running",
+"speed": 5.0
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_rv870")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_efikj")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_itxgx")
+"texture": SubResource("AtlasTexture_oudfo")
 }],
 "loop": 1,
-"name": &"WalkingAiming",
+"name": &"Sitting",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d6rpx")
+}],
+"loop": 1,
+"name": &"Standing",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2n1s8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3vjad")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yt0h1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vd78s")
+}],
+"loop": 1,
+"name": &"Walking",
 "speed": 3.0
 }]
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
-radius = 88.051125
 
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=93508001 groups=["Persist", "Player"]]
 collision_layer = 3
@@ -174,7 +296,6 @@ collision_mask = 3
 motion_mode = 1
 script = ExtResource("1_xhfnw")
 Stats = ExtResource("2_wi0c6")
-bullet_scene = ExtResource("2_dtqjt")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=254822238]
 position = Vector2(5, 0)
@@ -183,38 +304,8 @@ shape = SubResource("CapsuleShape2D_l6ohk")
 [node name="LightOccluder2D" type="LightOccluder2D" parent="." unique_id=200005782]
 occluder = SubResource("OccluderPolygon2D_yf5fn")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=107299947]
-material = SubResource("ShaderMaterial_dtqjt")
-position = Vector2(22, 0)
-rotation = -1.5707964
-scale = Vector2(-1, 1)
-sprite_frames = SubResource("SpriteFrames_g4v7s")
-animation = &"WalkingAiming"
-script = ExtResource("5_tdg3f")
-lit_version = "1.1.7"
-
-[node name="LitDirectionalLight2D" type="Node2D" parent="AnimatedSprite2D" unique_id=1965863652]
-light_mask = 3
-position = Vector2(-16.999998, 32)
-rotation = 1.5707964
-skew = 0.7941248
-script = ExtResource("6_tdg3f")
-lit_version = "1.1.7"
-color = Color(1, 0.72113544, 0.5519307, 1)
-energy = 0.0
-metadata/_custom_type_script = "uid://cpa2qb3trjq4k"
-
-[node name="BulletSpawnPosition" type="Node2D" parent="AnimatedSprite2D" unique_id=93192309]
-position = Vector2(-20, -18)
-
-[node name="GunSounds" type="AudioStreamPlayer" parent="AnimatedSprite2D" unique_id=455229605]
-stream = ExtResource("8_5ncpa")
-max_polyphony = 50
-
-[node name="GrenadeSpawnPosition" type="Node2D" parent="AnimatedSprite2D" unique_id=719112210]
-position = Vector2(5.6824786e-07, 13)
-rotation = 1.5707963
-scale = Vector2(1, -1)
+[node name="GrenadeSpawnPosition" type="Node2D" parent="." unique_id=719112210]
+position = Vector2(16, -1.7053026e-13)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1456915445]
 rotation = 1.5707964
@@ -231,6 +322,48 @@ shape = SubResource("CircleShape2D_g4v7s")
 
 [node name="ConsumableDuration" type="Timer" parent="." unique_id=1068236882]
 one_shot = true
+
+[node name="Gun" type="Node2D" parent="." unique_id=926318296]
+z_index = 1
+position = Vector2(22, 19)
+rotation = -1.5707964
+script = ExtResource("6_dtqjt")
+fallback_gun = ExtResource("4_hp6x6")
+
+[node name="Node2D" parent="Gun" unique_id=249053257 instance=ExtResource("9_wi0c6")]
+z_index = 0
+
+[node name="Sprites" type="Node2D" parent="." unique_id=724627419]
+
+[node name="Legs" type="AnimatedSprite2D" parent="Sprites" unique_id=107299947]
+material = SubResource("ShaderMaterial_dtqjt")
+position = Vector2(5, 0)
+rotation = -1.5707964
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+animation = &"Running"
+script = ExtResource("5_tdg3f")
+lit_version = "1.1.7"
+
+[node name="Body" type="AnimatedSprite2D" parent="Sprites" unique_id=1056240432]
+material = SubResource("ShaderMaterial_itxgx")
+position = Vector2(5, 0)
+rotation = -1.5707964
+sprite_frames = SubResource("SpriteFrames_47wu6")
+animation = &"Running"
+script = ExtResource("5_tdg3f")
+lit_version = "1.1.7"
+metadata/_custom_type_script = "uid://ccbrgq2jxmujk"
+
+[node name="Head" type="AnimatedSprite2D" parent="Sprites" unique_id=845079968]
+z_index = 2
+material = SubResource("ShaderMaterial_itxgx")
+position = Vector2(5, 0)
+rotation = -1.5707964
+sprite_frames = SubResource("SpriteFrames_yf5fn")
+animation = &"Running"
+script = ExtResource("5_tdg3f")
+lit_version = "1.1.7"
+metadata/_custom_type_script = "uid://ccbrgq2jxmujk"
 
 [connection signal="area_entered" from="PickupRange" to="." method="_on_pickup_range_area_entered"]
 [connection signal="timeout" from="ConsumableDuration" to="." method="_on_consumable_duration_timeout"]

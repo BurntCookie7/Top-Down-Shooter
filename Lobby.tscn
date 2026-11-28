@@ -214,6 +214,7 @@ script = ExtResource("10_sl2bc")
 position = Vector2(814, 167)
 
 [node name="StaticBody2D" parent="." unique_id=2013195154 instance=ExtResource("14_ufkk4")]
+visible = false
 position = Vector2(811, 12)
 rotation = 3.1415927
 
