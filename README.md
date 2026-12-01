@@ -1,10 +1,11 @@
 # Top Down Shooter
 
-**V 0.6.0**
+**V 0.8.0**
 
 Survive the round, upgrade at the bench, survive as long as you can.
 
-<img width="1201" height="670" alt="Screenshot 2026-11-09 200016" src="https://github.com/user-attachments/assets/3ccedaf6-6ec6-4c19-b3fd-f5460a320927" />
+<img width="895" height="512" alt="Screenshot 2026-11-26 215704" src="https://github.com/user-attachments/assets/12978e78-f940-4ddd-8972-94fed06a63dc" />
+
 
 ---
 
@@ -17,7 +18,7 @@ This is a top-down roguelike shooter built in Godot. Fight through waves of enem
 - **Aim-to-shoot combat** with limited ammo, reserves, and manual reloading
 - **Grenades** for stronger attacks
 - **Enemies that follow you** and shoot back
-- **Roguelike progression:** clear a round, sit at a bench, and pick an upgrade before the next map
+- **Roguelike progression:** clear a round, sit at a bench, and buy upgrades at the shop
 - **Looping map cycle** runs keep going as long as you survive
 - **Dynamic lighting** muzzle flash and lit sprites
 - **Two control schemes:** mouse turning or keyboard turning, with adjustable turn sensitivity
@@ -47,7 +48,6 @@ This is a top-down roguelike shooter built in Godot. Fight through waves of enem
 | Turn (Mouse Turn mode) | Mouse |
 | Turn (Key Turn mode) | A and D |
 | Sprint | Shift |
-| Aim | Right Click |
 | Shoot | Left Click (while aiming) |
 | Reload | R |
 | Throw grenade | Q |
