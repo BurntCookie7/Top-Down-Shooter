@@ -114,7 +114,7 @@ func _physics_process(delta: float) -> void:
 				global_position = sitting_position
 				current_bench.load_upgrades()
 				collision.disabled = true
-	if not sitting:
+	if not sitting and not in_menu:
 		#print("turn_amount=", turn_amount, " (", typeof(turn_amount), ")  TURN_SPEED=", TURN_SPEED, " (", typeof(TURN_SPEED), ")  sens=", Global.turn_sensitivity, " (", typeof(Global.turn_sensitivity), ")")
 		rotation += turn_amount * TURN_SPEED * Global.turn_sensitivity * turn_mult
 		turn_amount = 0.0
@@ -145,6 +145,8 @@ func _physics_process(delta: float) -> void:
 					velocity = velocity.move_toward(Vector2.ZERO, SPEED/5)
 				if turn:
 					global_rotation += turn * TURN_SPEED * Global.turn_sensitivity
+	else:
+		velocity = Vector2.ZERO
 
 	state_handler()
 	move_and_slide()

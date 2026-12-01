@@ -4,21 +4,20 @@ extends Node2D
 @onready var bullet_spawn_position: Node2D = $BulletSpawnPosition
 
 @export var data: GunData
-@export var bullet_scene: PackedScene = null
 
 
 var base_position: Vector2
 var base_rotation: float
 var time: float = 0.0
-
+var can_fire: bool = true
 var recoil: float = 0.0
 var recoil_rot: float = 0.0
 var recoil_tween: Tween
 var lag: Vector2 = Vector2.ZERO
 
 func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("LeftClick") and gun_sounds.stream != data.reload_sound and not Global.player.sitting:
-		shoot()
+	if not data.is_automatic and event.is_action_pressed("LeftClick"):
+		try_shoot()
 	if event.is_action_pressed("R") and not (gun_sounds.playing and gun_sounds.stream == data.reload_sound) and Global.player.reserves > 0 and Global.player.ammunition_remaining < Global.player.max_ammunition:
 		var reload_timer: SceneTreeTimer = get_tree().create_timer(data.reload_time)
 		gun_sounds.stream = data.reload_sound
@@ -38,12 +37,28 @@ func _input(event: InputEvent) -> void:
 func _ready() -> void:
 	base_position = position
 	base_rotation = rotation
+	gun_sounds.stream = data.shot_sound
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	pass
+	if data.is_automatic and Input.is_action_pressed("LeftClick"):
+		try_shoot()
 
+
+func try_shoot():
+	if not Global.player.in_menu:
+		if not can_fire:
+			return
+		if gun_sounds.stream == data.reload_sound or Global.player.sitting:
+			return
+		if Global.player.ammunition_remaining <= 0:
+			return
+		can_fire = false
+		shoot()
+		if data.is_automatic:
+			await get_tree().create_timer(data.fire_rate).timeout
+		can_fire = true
 
 func shoot():
 	if Global.player.ammunition_remaining > 0:
@@ -60,14 +75,18 @@ func shoot():
 		Global.player.ammunition_remaining -= 1
 		
 func spawn_bullets():
-	var rotation_offset: float = -20
-	for i in range(3):
-		var bullet = bullet_scene.instantiate()
-		bullet.rotation_degrees = Global.player.rotation_degrees + rotation_offset
+	var count = data.bullets_per_shot
+	for i in range(count):
+		var t: float = 0.5 if count == 1 else float(i) / float(count - 1)
+		
+		var angle_offset: float = lerpf(data.spread, -data.spread, t)
+		
+		var bullet = data.bullet_scene.instantiate()
+		bullet.damage = data.bullet_damage
+		bullet.rotation_degrees = Global.player.rotation_degrees + angle_offset
 		get_tree().root.add_child(bullet)
 		bullet.global_position = bullet_spawn_position.global_position
-		rotation_offset += 20
-	
+		
 func apply_recoil(distance: float = 6.0, kick_time: float = 0.04, return_time: float = 0.12):
 	if recoil_tween:
 		recoil_tween.kill()

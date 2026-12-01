@@ -16,6 +16,10 @@
 [ext_resource type="PackedScene" uid="uid://bhcrv2ag8nwrp" path="res://Dummy.tscn" id="11_1q3jt"]
 [ext_resource type="PackedScene" uid="uid://56kr68xk13v7" path="res://Bench.tscn" id="14_ufkk4"]
 [ext_resource type="PackedScene" uid="uid://cygois887lu1i" path="res://Gem.tscn" id="15_6v7yt"]
+[ext_resource type="Script" uid="uid://yf2p0w0h0yfr" path="res://Scripts/GunMenuOpener.gd" id="17_0grbr"]
+[ext_resource type="PackedScene" uid="uid://83g8oujhopgd" path="res://GunMenu.tscn" id="18_7a4vh"]
+[ext_resource type="Texture2D" uid="uid://ktseu4vxlhgy" path="res://Images/PistolSide.png" id="18_mxsb5"]
+[ext_resource type="PackedScene" uid="uid://kwfvs0jbovlt" path="res://AmmoBox.tscn" id="20_7a4vh"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_vm4q1"]
 shader = ExtResource("1_6juw2")
@@ -137,6 +141,25 @@ shader_parameter/directional_horizontal_scale = 32.0
 [sub_resource type="CanvasTexture" id="CanvasTexture_ouqy5"]
 diffuse_texture = ExtResource("10_1q3jt")
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7a4vh"]
+shader = ExtResource("1_6juw2")
+shader_parameter/emissive_strength = 0.0
+shader_parameter/receiver_mask = 1
+shader_parameter/receiver_z = 0
+shader_parameter/receiver_layer = 0
+shader_parameter/self_shadow = false
+shader_parameter/self_rect_count = 0
+shader_parameter/self_rects = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/specular_strength = 0.5
+shader_parameter/specular_k = 32.0
+shader_parameter/has_specular_map = false
+shader_parameter/metallic_value = 0.0
+shader_parameter/roughness_value = 1.0
+shader_parameter/shadow_steps = 64
+shader_parameter/shadow_min_step = 0.2
+shader_parameter/shadow_ramp = 0.0
+shader_parameter/directional_horizontal_scale = 32.0
+
 [node name="Node2D2" type="Node2D" unique_id=4829420]
 z_index = -2
 
@@ -211,7 +234,8 @@ texture = ExtResource("7_jjvec")
 script = ExtResource("10_sl2bc")
 
 [node name="Node2D" parent="." unique_id=763927022 instance=ExtResource("11_1q3jt")]
-position = Vector2(814, 167)
+position = Vector2(605, 320)
+rotation = -1.5707964
 
 [node name="StaticBody2D" parent="." unique_id=2013195154 instance=ExtResource("14_ufkk4")]
 visible = false
@@ -220,14 +244,56 @@ rotation = 3.1415927
 
 [node name="Area2D" parent="." unique_id=984506439 instance=ExtResource("15_6v7yt")]
 position = Vector2(790, 294)
+rotation = -2.5823095
 
 [node name="Area2D2" parent="." unique_id=1360358462 instance=ExtResource("15_6v7yt")]
 position = Vector2(730, 353)
+rotation = 1.8739696
 
 [node name="Area2D3" parent="." unique_id=84432260 instance=ExtResource("15_6v7yt")]
 position = Vector2(818, 374)
+
+[node name="GunMenu" type="StaticBody2D" parent="." unique_id=1659897797]
+position = Vector2(837, 157)
+scale = Vector2(2.56, 2.56)
+script = ExtResource("17_0grbr")
+menu_scene = ExtResource("18_7a4vh")
+
+[node name="LitSprite2D" type="Sprite2D" parent="GunMenu" unique_id=1281072149]
+material = SubResource("ShaderMaterial_7a4vh")
+position = Vector2(0.0390625, 0.1796875)
+scale = Vector2(0.17673609, 0.17673609)
+texture = ExtResource("18_mxsb5")
+script = ExtResource("8_w3hcm")
+lit_version = "1.1.7"
+metadata/_custom_type_script = "uid://drrhypxeb6nsg"
+
+[node name="Area2D" type="Area2D" parent="GunMenu" unique_id=1446347246]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GunMenu/Area2D" unique_id=883847809]
+shape = SubResource("CircleShape2D_g4v7s")
+
+[node name="Sprite2D2" type="Sprite2D" parent="GunMenu" unique_id=1846727932]
+visible = false
+position = Vector2(18.445, -3.685)
+scale = Vector2(0.11, 0.11)
+texture = ExtResource("7_jjvec")
+script = ExtResource("10_sl2bc")
+
+[node name="Area2D4" parent="." unique_id=2074092034 instance=ExtResource("20_7a4vh")]
+position = Vector2(490, 372)
+
+[node name="Area2D5" parent="." unique_id=343680203 instance=ExtResource("20_7a4vh")]
+position = Vector2(430, 406)
+rotation = -0.18653911
+
+[node name="Area2D6" parent="." unique_id=1084072526 instance=ExtResource("20_7a4vh")]
+position = Vector2(502, 422)
+rotation = 0.88910335
 
 [connection signal="body_entered" from="StartFlag/Area2D" to="StartFlag" method="_on_area_2d_body_entered"]
 [connection signal="body_exited" from="StartFlag/Area2D" to="StartFlag" method="_on_area_2d_body_exited"]
 [connection signal="body_entered" from="GrenadeOpener/Area2D" to="GrenadeOpener" method="_on_area_2d_body_entered"]
 [connection signal="body_exited" from="GrenadeOpener/Area2D" to="GrenadeOpener" method="_on_area_2d_body_exited"]
+[connection signal="body_entered" from="GunMenu/Area2D" to="GunMenu" method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="GunMenu/Area2D" to="GunMenu" method="_on_area_2d_body_exited"]

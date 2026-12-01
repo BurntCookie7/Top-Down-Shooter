@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://dhg5gt5uqjnt7" path="res://BasicBullet.tscn" id="3_6fv04"]
 [ext_resource type="Shader" uid="uid://cadnte8s5ipk7" path="res://addons/lit/shaders/receiver/lit_receiver_fast.gdshader" id="3_yhmlg"]
 [ext_resource type="Script" uid="uid://ccbrgq2jxmujk" path="res://addons/lit/nodes/lit_animated_sprite_2d.gd" id="5_6fv04"]
+[ext_resource type="AudioStream" uid="uid://bh11w6j8udt6h" path="res://Audio/Gunshot.mp3" id="7_s3sw0"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_s3sw0"]
 shader = ExtResource("3_yhmlg")
@@ -127,6 +128,10 @@ show_percentage = false
 
 [node name="ShootTimer" type="Timer" parent="." unique_id=266761494]
 autostart = true
+
+[node name="GunSounds" type="AudioStreamPlayer" parent="." unique_id=1837873671]
+stream = ExtResource("7_s3sw0")
+max_polyphony = 80
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
 [connection signal="timeout" from="ShootTimer" to="." method="_on_shoot_timer_timeout"]

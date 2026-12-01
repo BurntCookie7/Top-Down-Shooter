@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://ds1bavd5npr27" path="res://ConsumableIcon.tscn" id="2_b1whj"]
 [ext_resource type="Resource" uid="uid://dwfk4l8i61e07" path="res://Consumables/SpeedUp.tres" id="3_3tn7b"]
 [ext_resource type="Resource" uid="uid://buret0yledklh" path="res://Consumables/InstantKill.tres" id="4_3tn7b"]
-[ext_resource type="Script" uid="uid://q56e3kvm665x" path="res://BenchPointer.gd" id="5_5mut0"]
+[ext_resource type="Script" uid="uid://q56e3kvm665x" path="res://Scripts/BenchPointer.gd" id="5_5mut0"]
 [ext_resource type="Texture2D" uid="uid://qt3r7qniltdo" path="res://Images/GreenUpArrow.png" id="5_50c3i"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qwd5t"]

@@ -18,6 +18,7 @@ func _input(event: InputEvent) -> void:
 			Global.unlocks["AreaGrenade"] = true
 		var menu = Menu_scene.instantiate()
 		Global.canvas_layer.add_child(menu)
+		Global.player.in_menu = true
 		menu.name = "GrenadeMenu"
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 		

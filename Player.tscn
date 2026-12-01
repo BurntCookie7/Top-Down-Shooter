@@ -5,7 +5,7 @@
 [ext_resource type="Resource" uid="uid://ckiql2hrgs8so" path="res://Resources/PlayerStats.tres" id="2_wi0c6"]
 [ext_resource type="PackedScene" uid="uid://7l2pklp66ur5" path="res://ShotgunArm.tscn" id="4_hp6x6"]
 [ext_resource type="Script" uid="uid://ccbrgq2jxmujk" path="res://addons/lit/nodes/lit_animated_sprite_2d.gd" id="5_tdg3f"]
-[ext_resource type="Script" uid="uid://dess3fhujpble" path="res://GunHandler.gd" id="6_dtqjt"]
+[ext_resource type="Script" uid="uid://dess3fhujpble" path="res://Scripts/GunHandler.gd" id="6_dtqjt"]
 [ext_resource type="Texture2D" uid="uid://bq3hux1opt7yf" path="res://Images/Legs.png" id="7_hp6x6"]
 [ext_resource type="Texture2D" uid="uid://bbbsyuqf23stp" path="res://Images/Body.png" id="9_3tkgg"]
 [ext_resource type="PackedScene" uid="uid://gi8gnpb48iym" path="res://PistolArm.tscn" id="9_wi0c6"]

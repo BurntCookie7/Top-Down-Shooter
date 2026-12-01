@@ -2,8 +2,8 @@
 
 [ext_resource type="Texture2D" uid="uid://bulq42guxdb7x" path="res://Images/Pistol.png" id="1_3yknp"]
 [ext_resource type="Shader" uid="uid://cadnte8s5ipk7" path="res://addons/lit/shaders/receiver/lit_receiver_fast.gdshader" id="1_f5qex"]
-[ext_resource type="Script" uid="uid://rcngxvs1mje7" path="res://Pistol.gd" id="1_oq81v"]
-[ext_resource type="PackedScene" uid="uid://dhg5gt5uqjnt7" path="res://BasicBullet.tscn" id="2_hkct4"]
+[ext_resource type="Script" uid="uid://6a13d4u5thfr" path="res://Scripts/Gun.gd" id="1_kp5vy"]
+[ext_resource type="Resource" uid="uid://ji2m415tkegn" path="res://GunData/Pistol.tres" id="2_0s5lm"]
 [ext_resource type="Script" uid="uid://drrhypxeb6nsg" path="res://addons/lit/nodes/lit_sprite_2d.gd" id="3_6c1ob"]
 [ext_resource type="AudioStream" uid="uid://bh11w6j8udt6h" path="res://Audio/Gunshot.mp3" id="5_kp5vy"]
 [ext_resource type="Script" uid="uid://cpa2qb3trjq4k" path="res://addons/lit/nodes/lit_point_light_2d.gd" id="6_kp5vy"]
@@ -32,8 +32,8 @@ diffuse_texture = ExtResource("1_3yknp")
 
 [node name="Node2D" type="Node2D" unique_id=249053257]
 z_index = 1
-script = ExtResource("1_oq81v")
-bullet_scene = ExtResource("2_hkct4")
+script = ExtResource("1_kp5vy")
+data = ExtResource("2_0s5lm")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=748523878]
 material = SubResource("ShaderMaterial_oq81v")

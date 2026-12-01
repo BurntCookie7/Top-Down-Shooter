@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://ba4dhkx8s4a5v" path="res://Burrower.tscn" id="4_qwx4b"]
 [ext_resource type="PackedScene" uid="uid://tamrqnlbh8x7" path="res://BasicEnemy.tscn" id="5_q8ue5"]
 [ext_resource type="PackedScene" uid="uid://csd7jorx3ewke" path="res://Grenadier.tscn" id="6_q2hb6"]
+[ext_resource type="PackedScene" uid="uid://cqbueit6fki7l" path="res://Shotgunner.tscn" id="7_uv7qe"]
 
 [resource]
 script = ExtResource("1_hj8xq")
@@ -14,6 +15,7 @@ ExtResource("2_mpuk4"): 1.0,
 ExtResource("3_uv7qe"): 1.0,
 ExtResource("4_qwx4b"): 1.0,
 ExtResource("5_q8ue5"): 2.0,
-ExtResource("6_q2hb6"): 1.5
+ExtResource("6_q2hb6"): 1.5,
+ExtResource("7_uv7qe"): 1.5
 })
 metadata/_custom_type_script = "uid://i4o22xyau85o"

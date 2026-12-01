@@ -13,4 +13,5 @@ func _process(delta: float) -> void:
 
 func _on_exit_pressed() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	Global.player.in_menu = false
 	queue_free()

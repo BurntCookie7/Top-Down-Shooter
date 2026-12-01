@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://7l2pklp66ur5"]
 
-[ext_resource type="Script" uid="uid://cvdgemfofs3vu" path="res://Shotgun.gd" id="1_kvrr1"]
-[ext_resource type="PackedScene" uid="uid://dhg5gt5uqjnt7" path="res://BasicBullet.tscn" id="2_5y8jm"]
+[ext_resource type="Script" uid="uid://6a13d4u5thfr" path="res://Scripts/Gun.gd" id="1_kvrr1"]
+[ext_resource type="Resource" uid="uid://bfbm6hyv5b0si" path="res://GunData/ShotGun.tres" id="2_5y8jm"]
 [ext_resource type="Shader" uid="uid://cadnte8s5ipk7" path="res://addons/lit/shaders/receiver/lit_receiver_fast.gdshader" id="3_swa7k"]
 [ext_resource type="Texture2D" uid="uid://hv6ijh4uc2cg" path="res://Images/Shotgun.png" id="4_ncb30"]
 [ext_resource type="Script" uid="uid://drrhypxeb6nsg" path="res://addons/lit/nodes/lit_sprite_2d.gd" id="5_xsg8h"]
@@ -30,7 +30,7 @@ shader_parameter/directional_horizontal_scale = 32.0
 [node name="Node2D" type="Node2D" unique_id=249053257]
 z_index = 1
 script = ExtResource("1_kvrr1")
-bullet_scene = ExtResource("2_5y8jm")
+data = ExtResource("2_5y8jm")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=748523878]
 material = SubResource("ShaderMaterial_oq81v")
@@ -45,7 +45,7 @@ max_polyphony = 50
 
 [node name="LitDirectionalLight2D" type="Node2D" parent="." unique_id=927184544]
 light_mask = 3
-position = Vector2(1, 39)
+position = Vector2(4.7683716e-07, 48)
 rotation = 1.5707964
 skew = 0.7941248
 script = ExtResource("7_l0a7b")
@@ -55,4 +55,4 @@ energy = 0.0
 metadata/_custom_type_script = "uid://cpa2qb3trjq4k"
 
 [node name="BulletSpawnPosition" type="Node2D" parent="." unique_id=1618825523]
-position = Vector2(1, 39)
+position = Vector2(0, 48)

@@ -1,0 +1,243 @@
+[gd_scene format=3 uid="uid://83g8oujhopgd"]
+
+[ext_resource type="Script" uid="uid://hvihpykfqu7w" path="res://Scripts/GunMenu.gd" id="1_0mmvf"]
+[ext_resource type="Script" uid="uid://cummtwu8kshax" path="res://Scripts/GunInspector.gd" id="2_0mmvf"]
+[ext_resource type="PackedScene" uid="uid://d140hhipc5dp3" path="res://GunOptionButton.tscn" id="3_10jcf"]
+[ext_resource type="Resource" uid="uid://ji2m415tkegn" path="res://GunData/Pistol.tres" id="4_g2swx"]
+[ext_resource type="Resource" uid="uid://bfbm6hyv5b0si" path="res://GunData/ShotGun.tres" id="5_7nld3"]
+[ext_resource type="Texture2D" uid="uid://ktseu4vxlhgy" path="res://Images/PistolSide.png" id="6_0mmvf"]
+[ext_resource type="PackedScene" uid="uid://gi8gnpb48iym" path="res://PistolArm.tscn" id="6_sy3hk"]
+[ext_resource type="PackedScene" uid="uid://7l2pklp66ur5" path="res://ShotgunArm.tscn" id="7_sy3hk"]
+[ext_resource type="Resource" uid="uid://d3dmsknmvlmi5" path="res://GunData/MP5.tres" id="9_sy3hk"]
+[ext_resource type="FontFile" uid="uid://ye48oxluhm2o" path="res://Fonts/Vipnagorgialla Rg It.otf" id="10_4egsl"]
+[ext_resource type="PackedScene" uid="uid://cf8bvb50um8a6" path="res://MP5Arm.tscn" id="10_kb4kb"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g4v7s"]
+bg_color = Color(0.2653605, 0.26536053, 0.26536041, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.41725737, 0.41725743, 0.41725716, 1)
+corner_radius_top_left = 40
+corner_radius_top_right = 40
+corner_radius_bottom_right = 40
+corner_radius_bottom_left = 40
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yf5fn"]
+bg_color = Color(0.10872076, 0.10872077, 0.10872071, 1)
+border_width_left = 5
+border_color = Color(0.056291647, 0.056291588, 0.056291595, 1)
+corner_radius_top_right = 35
+corner_radius_bottom_right = 35
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cv2iv"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.1, 0.1, 0.1, 0.6)
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_usqqf"]
+bg_color = Color(0, 0, 0, 0.33333334)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.70519364, 0.70519364, 0.7051935, 1)
+border_blend = true
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c18q2"]
+bg_color = Color(0, 0, 0, 0.33333334)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.70519364, 0.70519364, 0.7051935, 1)
+border_blend = true
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vsoaf"]
+bg_color = Color(0.28974146, 0.28974146, 0.28974146, 0.33333334)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.70519364, 0.70519364, 0.7051935, 1)
+border_blend = true
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="Control" type="Control" unique_id=1973808610 groups=["Persist"]]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_0mmvf")
+
+[node name="Panel" type="Panel" parent="." unique_id=1496501546]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -330.75
+offset_top = -172.5
+offset_right = 330.75
+offset_bottom = 172.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_g4v7s")
+
+[node name="Inspector" type="Panel" parent="Panel" unique_id=203436379 node_paths=PackedStringArray("options")]
+layout_mode = 0
+offset_left = 450.75
+offset_top = 4.5
+offset_right = 656.75
+offset_bottom = 339.5
+theme_override_styles/panel = SubResource("StyleBoxFlat_yf5fn")
+script = ExtResource("2_0mmvf")
+options = [NodePath("../ScrollContainer/HBoxContainer/Pistol"), NodePath("../ScrollContainer/HBoxContainer/ShotGun"), NodePath("../ScrollContainer/HBoxContainer/MP5")]
+
+[node name="InspectorTitle" type="Label" parent="Panel/Inspector" unique_id=1252404733]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_top = 8.0
+offset_right = 20.0
+offset_bottom = 31.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 20
+text = "Title"
+
+[node name="Panel" type="Panel" parent="Panel/Inspector" unique_id=1866858753]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -97.0
+offset_top = -102.5
+offset_right = 102.0
+offset_bottom = 127.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Description" type="RichTextLabel" parent="Panel/Inspector/Panel" unique_id=1140236667]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="Panel" unique_id=1112245315]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -326.0
+offset_top = -70.0
+offset_right = 120.0
+offset_bottom = 63.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_cv2iv")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Panel" unique_id=630327930]
+layout_mode = 0
+offset_left = 4.75
+offset_top = 89.5
+offset_right = 450.75
+offset_bottom = 248.5
+vertical_scroll_mode = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Panel/ScrollContainer" unique_id=280337968]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 143
+
+[node name="Offset" type="Control" parent="Panel/ScrollContainer/HBoxContainer" unique_id=1858717136]
+layout_mode = 2
+
+[node name="Pistol" parent="Panel/ScrollContainer/HBoxContainer" unique_id=499112976 node_paths=PackedStringArray("Inspector") instance=ExtResource("3_10jcf")]
+layout_mode = 2
+gun_data = ExtResource("4_g2swx")
+identifier = &"Pistol"
+image = ExtResource("6_0mmvf")
+gun_scene = ExtResource("6_sy3hk")
+Inspector = NodePath("../../../Inspector")
+Description = "A basic pistol, shots one bullet per shot with no spread"
+
+[node name="ShotGun" parent="Panel/ScrollContainer/HBoxContainer" unique_id=620512270 node_paths=PackedStringArray("Inspector") instance=ExtResource("3_10jcf")]
+layout_mode = 2
+gun_data = ExtResource("5_7nld3")
+identifier = &"ShotGun"
+image = ExtResource("6_0mmvf")
+gun_scene = ExtResource("7_sy3hk")
+Inspector = NodePath("../../../Inspector")
+Description = "A standard Shotgun, shoots 3 bullets with a small amount of spread"
+
+[node name="MP5" parent="Panel/ScrollContainer/HBoxContainer" unique_id=1452393605 node_paths=PackedStringArray("Inspector") instance=ExtResource("3_10jcf")]
+layout_mode = 2
+gun_data = ExtResource("9_sy3hk")
+identifier = &"MP5"
+image = ExtResource("6_0mmvf")
+gun_scene = ExtResource("10_kb4kb")
+Inspector = NodePath("../../../Inspector")
+Description = "Submachine gun, fires more bullets than the pistol or shotgun overall but the bullets each do less damage"
+unlocked = true
+
+[node name="Offset2" type="Control" parent="Panel/ScrollContainer/HBoxContainer" unique_id=1864011224]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel" unique_id=161378147]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -114.0
+offset_top = 12.5
+offset_right = -39.0
+offset_bottom = 35.5
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("10_4egsl")
+theme_override_font_sizes/font_size = 29
+text = "Guns"
+
+[node name="Exit" type="Button" parent="Panel" unique_id=768693777]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -643.75
+offset_top = 17.5
+offset_right = -611.75
+offset_bottom = 51.633335
+grow_horizontal = 0
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_usqqf")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_c18q2")
+theme_override_styles/hover = SubResource("StyleBoxFlat_vsoaf")
+text = "X"
+
+[connection signal="pressed" from="Panel/Exit" to="." method="_on_exit_pressed"]

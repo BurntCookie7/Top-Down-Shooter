@@ -3,6 +3,7 @@ extends CharacterBody2D
 @onready var player = get_tree().get_first_node_in_group("Player")
 @onready var raycast: RayCast2D = $Sprite2D/RayCast2D
 @onready var bullet_spawn_position: Node2D = $Sprite2D/BulletSpawnPosition
+@onready var gun_sounds: AudioStreamPlayer = $GunSounds
 @export var SPEED: float = 100.0
 @export var drops: DropTable
 @export var total_health: int = 100.0
@@ -11,6 +12,7 @@ extends CharacterBody2D
 @export var bullet_scene: PackedScene
 @export var damage: int = 5
 @onready var health_bar: ProgressBar = $Node2D/ProgressBar
+@onready var shot_sound = preload("res://Audio/Gunshot.mp3")
 var health: int
 var health_bar_offset: Vector2 = Vector2(13, -20)
 var upgraded_material = preload("res://Shaders/Armored.tres")
@@ -80,6 +82,8 @@ func shoot():
 	bullet.collision_mask = 2
 	bullet.shot_by_enemy = true
 	bullet.damage = damage
+	gun_sounds.pitch_scale = randf_range(0.9, 1.1)
+	gun_sounds.play()
 	bullet.rotation_degrees = rotation_degrees
 	get_tree().root.add_child(bullet)
 	bullet.global_position = bullet_spawn_position.global_position

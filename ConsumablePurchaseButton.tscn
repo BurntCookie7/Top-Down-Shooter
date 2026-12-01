@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://iwii6gw1vfc"]
 
-[ext_resource type="Script" uid="uid://fanlwbvopygk" path="res://ConsumablePurchaseButton.gd" id="1_d5lyl"]
+[ext_resource type="Script" uid="uid://fanlwbvopygk" path="res://Scripts/ConsumablePurchaseButton.gd" id="1_d5lyl"]
 [ext_resource type="Texture2D" uid="uid://xmk0ltaasp7q" path="res://Images/AmmoBox.png" id="2_qr3yu"]
 [ext_resource type="Texture2D" uid="uid://bq5t8q0gxm0c" path="res://Images/Crystals.png" id="3_ub262"]
 

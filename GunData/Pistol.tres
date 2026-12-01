@@ -1,8 +1,17 @@
 [gd_resource type="Resource" script_class="GunData" format=3 uid="uid://ji2m415tkegn"]
 
+[ext_resource type="AudioStream" uid="uid://cc03pqqn7gky8" path="res://Audio/Reload.mp3" id="1_5cj62"]
+[ext_resource type="PackedScene" uid="uid://dhg5gt5uqjnt7" path="res://BasicBullet.tscn" id="1_q3m2p"]
 [ext_resource type="Script" uid="uid://b6krkmybythfi" path="res://Resources/GunData.gd" id="1_yj5wi"]
+[ext_resource type="AudioStream" uid="uid://bh11w6j8udt6h" path="res://Audio/Gunshot.mp3" id="3_q3m2p"]
 
 [resource]
 script = ExtResource("1_yj5wi")
 name = &"Pistol"
+bullet_scene = ExtResource("1_q3m2p")
+recoil_strength = 1.0
+bullet_damage = 15
+default_capacity = 15
+reload_sound = ExtResource("1_5cj62")
+shot_sound = ExtResource("3_q3m2p")
 metadata/_custom_type_script = "uid://b6krkmybythfi"

@@ -7,7 +7,10 @@ var gun: Node2D = null
 func _ready() -> void:
 	if gun == null or not is_instance_valid(gun):
 		gun = get_child(0)
-	equip_gun(fallback_gun)
+	if not is_instance_valid(Global.equipped_gun):
+		equip_gun(fallback_gun)
+	else:
+		equip_gun(Global.equipped_gun)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -23,6 +26,9 @@ func equip_gun(gun_scene: PackedScene):
 	if is_instance_valid(gun):
 		gun.queue_free()
 	gun = gun_scene.instantiate()
+	Global.equipped_gun = gun_scene
+	player.max_ammunition = gun.data.default_capacity
+	player.ammunition_remaining = player.max_ammunition
 	add_child(gun)
 	gun.global_position = global_position
 	gun.global_rotation = global_rotation

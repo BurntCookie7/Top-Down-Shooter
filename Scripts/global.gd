@@ -33,6 +33,7 @@ var upgrade_reroll_chance = 0.0
 var save_path = "user://SaveData.cfg"
 var egg_bombers_killed: int = 0
 var area_bombers_killed: int = 0
+var shotgunners_killed: int = 0
 var grenade_radius: int = 0
 var gem = preload("res://Gem.tscn")
 var enemy_drop_mult: int = 1
@@ -44,10 +45,14 @@ var gem_balance: int = 999
 var price_increase_interval: int = 5
 var player_ui = null
 var camera_mode: String = "Locked"
+var equipped_gun: PackedScene
 var unlocks: Dictionary[StringName, bool] = {
 	"BasicGrenade": true,
 	"BabySpider": false,
-	"AreaGrenade": false
+	"AreaGrenade": false,
+	"Pistol": true,
+	"ShotGun": false,
+	"MP5": false,
 	}
 var upgrade_prices: Dictionary[StringName, int] = {
 	
@@ -109,9 +114,11 @@ func save_game():
 	for key in unlocks:
 			save_value("Unlocks", key, unlocks[key])
 	
-	save_value("Player", "grenade_scene", grenade_scene.resource_path)
+	save_value("Player", "EquippedGrenade", grenade_scene.resource_path)
+	save_value("Player", "EquippedGun", equipped_gun.resource_path)
 	save_value("Player", "EggBombersKilled", egg_bombers_killed)
 	save_value("Player", "AreaBombersKilled", area_bombers_killed)
+	save_value("Player", "ShotGunnersKilled", shotgunners_killed)
 	save_value("Player", "ControlMode", player_control_mode)
 	save_value("Player", "CameraMode", camera_mode)
 	
@@ -127,7 +134,8 @@ func load_game():
 	if config.load(save_path) != OK:
 		return #no save
 	
-	grenade_scene = load(config.get_value("Player", "grenade_scene"))
+	grenade_scene = load(config.get_value("Player", "EquippedGrenade"))
+	equipped_gun = load(config.get_value("Player", "EquippedGun", preload("res://PistolArm.tscn")))
 	egg_bombers_killed = config.get_value("Player", "EggBombersKilled", egg_bombers_killed)
 	area_bombers_killed = config.get_value("Player", "AreaBombersKilled", area_bombers_killed)
 	player_control_mode = config.get_value("Player", "ControlMode", player_control_mode)

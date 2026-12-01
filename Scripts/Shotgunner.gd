@@ -4,6 +4,7 @@ extends CharacterBody2D
 @onready var raycast: RayCast2D = $Sprite2D/RayCast2D
 @onready var bullet_spawn_position: Node2D = $Sprite2D/BulletSpawnPosition
 @export var SPEED: float = 100.0
+@onready var gun_sounds: AudioStreamPlayer = $GunSounds
 @export var drops: DropTable
 @export var total_health: int = 100.0
 @onready var sprite: LitAnimatedSprite2D = $Sprite2D
@@ -80,9 +81,13 @@ func shoot():
 	bullet.collision_mask = 2
 	bullet.shot_by_enemy = true
 	bullet.damage = damage
+	gun_sounds.pitch_scale = randf_range(0.9, 1.1)
+	gun_sounds.play()
 	bullet.rotation_degrees = rotation_degrees
 	get_tree().root.add_child(bullet)
 	bullet.global_position = bullet_spawn_position.global_position
+
+
 
 func manage_shooting():
 	if is_instance_valid(bullet_scene):
