@@ -39,7 +39,7 @@ var gem = preload("res://Gem.tscn")
 var enemy_drop_mult: int = 1
 var gem_drop_mult: int = 1
 var pickup_rad_mult = 0
-var pickup_speed: float = 50.0
+var pickup_speed: float = 5.0
 var pickup_amount: int = 1
 var gem_balance: int = 999
 var price_increase_interval: int = 5
@@ -93,7 +93,7 @@ func restart():
 	player_max_grenades = 3
 	upgrades = 3
 	pickup_rad_mult = 0
-	pickup_speed = 50.0
+	pickup_speed = 5.0
 	pickup_amount = 1
 	gem_drop_mult = 1
 	enemy_drop_mult = 1

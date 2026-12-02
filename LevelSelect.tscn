@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://notq651ybrjy" path="res://Scripts/LevelSelectManager.gd" id="1_sf6f5"]
 [ext_resource type="PackedScene" uid="uid://b8583r46p5ar" path="res://LevelButton.tscn" id="2_q3t17"]
 [ext_resource type="Texture2D" uid="uid://bkmlkqnfyv8a4" path="res://Images/TestLevelIcon.png" id="3_0bmyu"]
-[ext_resource type="PackedScene" uid="uid://cb4h8nesfbgxw" path="res://Map.tscn" id="4_0bmyu"]
+[ext_resource type="PackedScene" uid="uid://cb4h8nesfbgxw" path="res://Maps/Map.tscn" id="4_0bmyu"]
 
 [sub_resource type="Gradient" id="Gradient_0bmyu"]
 colors = PackedColorArray(0, 0, 0, 1, 0.30692267, 0.3069227, 0.3069227, 1)

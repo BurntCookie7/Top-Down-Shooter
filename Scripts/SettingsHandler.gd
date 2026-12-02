@@ -83,7 +83,6 @@ func _on_check_box_toggled(toggled_on: bool) -> void:
 		Global.arachnophobia = true
 	else:
 		Global.arachnophobia = false
-	print(Global.arachnophobia)
 
 
 func _on_h_slider_value_changed(value: float) -> void:
@@ -93,6 +92,5 @@ func _on_h_slider_value_changed(value: float) -> void:
 func _on_camera_mode_item_selected(index: int) -> void:
 	var option: String = camera_mode_selection.get_item_text(index)
 	option = option.replace(" Camera", "")
-	print(option)
 	Global.camera_mode = str(option)
 	manage_tabs(current_tab)

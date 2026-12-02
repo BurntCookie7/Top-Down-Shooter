@@ -46,7 +46,7 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
 radius = 18.0
 
-[node name="Area2D" type="Area2D" unique_id=984506439 groups=["Gem"]]
+[node name="Area2D" type="Area2D" unique_id=984506439 groups=["Pullable"]]
 script = ExtResource("1_3niwm")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=963325065]

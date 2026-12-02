@@ -9,8 +9,6 @@ func _ready() -> void:
 func _physics_process(_delta: float) -> void:
 	if not is_instance_valid(bench):
 		bench = get_tree().get_first_node_in_group("Bench") as Node2D
-		if bench:
-			print("Bench found: ", bench.name)
 
 	if is_instance_valid(bench):
 		show()

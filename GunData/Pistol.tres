@@ -10,7 +10,6 @@ script = ExtResource("1_yj5wi")
 name = &"Pistol"
 bullet_scene = ExtResource("1_q3m2p")
 recoil_strength = 1.0
-bullet_damage = 15
 default_capacity = 15
 reload_sound = ExtResource("1_5cj62")
 shot_sound = ExtResource("3_q3m2p")

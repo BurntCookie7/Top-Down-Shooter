@@ -1,0 +1,12 @@
+[gd_resource type="TileSet" format=3 uid="uid://dmt1jqs6q7e13"]
+
+[ext_resource type="Texture2D" uid="uid://duwbmts2hdam" path="res://Images/Tiles.png" id="1_648lf"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ud676"]
+texture = ExtResource("1_648lf")
+texture_region_size = Vector2i(62, 62)
+0:0/0 = 0
+
+[resource]
+tile_size = Vector2i(60, 60)
+sources/0 = SubResource("TileSetAtlasSource_ud676")

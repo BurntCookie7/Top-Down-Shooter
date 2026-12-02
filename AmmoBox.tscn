@@ -31,7 +31,7 @@ shader_parameter/directional_horizontal_scale = 32.0
 [sub_resource type="CanvasTexture" id="CanvasTexture_47512"]
 diffuse_texture = ExtResource("1_afe4d")
 
-[node name="Area2D" type="Area2D" unique_id=2074092034]
+[node name="Area2D" type="Area2D" unique_id=2074092034 groups=["Pullable"]]
 script = ExtResource("1_6viba")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=888632169]

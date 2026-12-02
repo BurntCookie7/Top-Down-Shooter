@@ -28,7 +28,7 @@ shader_parameter/shadow_min_step = 0.2
 shader_parameter/shadow_ramp = 0.0
 shader_parameter/directional_horizontal_scale = 32.0
 
-[node name="Area2D" type="Area2D" unique_id=1137322105]
+[node name="Area2D" type="Area2D" unique_id=1137322105 groups=["Pullable"]]
 script = ExtResource("1_gtarx")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=888632169]

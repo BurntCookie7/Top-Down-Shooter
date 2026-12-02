@@ -4,9 +4,15 @@ extends Control
 @onready var health_bar: ProgressBar = $ProgressBar
 @onready var label: Label = $ProgressBar/Label
 @onready var round_counter: Label = $RoundCounter
-@onready var grenades_label: Label = $Label
+@onready var grenades_label: Label = $Grenades
 @onready var consumables_container: HBoxContainer = $ConsumablesContainer
 @onready var consumables: Array[Node] = consumables_container.get_children()
+@onready var boss_health: ProgressBar = $BossHealth
+@onready var boss_name: Label = $BossHealth/BossName
+
+
+var boss = null
+var boss_found: bool = false
 var selected_consumable: Node
 var selected_style = preload("res://Styles/ConsumablePanelSelected.tres")
 var default_style = preload("res://Styles/ConsumablePanel.tres")
@@ -23,15 +29,25 @@ func _input(event: InputEvent) -> void:
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	Global.player_ui = self
+	boss_health.hide()
+	boss_name.hide()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	if Global.enemies_active:
 		round_counter.show()
+		if not boss_found:
+			boss = get_tree().get_first_node_in_group("Boss") as Node2D
 	else:
 		round_counter.hide()
 	
 func _physics_process(delta: float) -> void:
+	if is_instance_valid(boss):
+		boss_found = true
+		boss_health.max_value = boss.max_health
+		if not boss_health.visible or not boss_name.visible:
+			boss_health.show()
+			boss_name.show()
 	handle_consumable_selection()
 	ammo.text = "Ammo: " + str(Global.player.ammunition_remaining) + "/" + str(Global.player.max_ammunition)
 	reserves.text = "Reserves: " + str(Global.player.reserves)

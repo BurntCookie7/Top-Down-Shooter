@@ -6,6 +6,7 @@
 [ext_resource type="Resource" uid="uid://buret0yledklh" path="res://Consumables/InstantKill.tres" id="4_3tn7b"]
 [ext_resource type="Script" uid="uid://q56e3kvm665x" path="res://Scripts/BenchPointer.gd" id="5_5mut0"]
 [ext_resource type="Texture2D" uid="uid://qt3r7qniltdo" path="res://Images/GreenUpArrow.png" id="5_50c3i"]
+[ext_resource type="FontFile" uid="uid://dq3hwlqrhhpdd" path="res://Fonts/Vipnagorgialla Bd It.otf" id="7_5yfbw"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qwd5t"]
 bg_color = Color(0, 0, 0, 0.49803922)
@@ -33,6 +34,29 @@ corner_radius_top_right = 5
 corner_radius_bottom_right = 5
 corner_radius_bottom_left = 5
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g4v7s"]
+bg_color = Color(0.12226229, 4.2114408e-08, 0.038866997, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.021434633, 0.021434639, 0.021434609, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yf5fn"]
+bg_color = Color(0.6, 0, 0, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_bottom = 5
+border_color = Color(0.019607844, 0.019607844, 0.019607844, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
 [node name="Control" type="Control" unique_id=596148611]
 layout_mode = 3
 anchors_preset = 15
@@ -49,7 +73,7 @@ offset_left = 7.0
 offset_top = 573.0
 offset_right = 110.0
 offset_bottom = 596.0
-text = "Ammo: 15/15"
+text = "Ammo: 15|15"
 
 [node name="Reserves" type="Label" parent="." unique_id=2042613151]
 layout_mode = 0
@@ -97,13 +121,13 @@ offset_bottom = 23.0
 grow_horizontal = 2
 text = "Round 0/5"
 
-[node name="Label" type="Label" parent="." unique_id=2084165725]
+[node name="Grenades" type="Label" parent="." unique_id=2084165725]
 layout_mode = 0
 offset_left = 6.0
 offset_top = 555.0
 offset_right = 114.0
 offset_bottom = 578.0
-text = "Grenades: 5/5"
+text = "Grenades: 5|5"
 
 [node name="ConsumablesContainer" type="HBoxContainer" parent="." unique_id=1557654659]
 layout_mode = 1
@@ -141,3 +165,32 @@ script = ExtResource("5_5mut0")
 position = Vector2(0, 4.55)
 rotation = 1.5707964
 texture = ExtResource("5_50c3i")
+
+[node name="BossHealth" type="ProgressBar" parent="." unique_id=1844328135]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 343.0
+offset_top = -44.0
+offset_right = -262.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/background = SubResource("StyleBoxFlat_g4v7s")
+theme_override_styles/fill = SubResource("StyleBoxFlat_yf5fn")
+show_percentage = false
+
+[node name="BossName" type="Label" parent="BossHealth" unique_id=1235061109]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -61.5
+offset_top = -22.0
+offset_right = 61.5
+offset_bottom = 1.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("7_5yfbw")
+text = "Boss Name"

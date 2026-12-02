@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://4wswqsxmfyow" path="res://Scripts/DefaultMap.gd" id="1_l4avf"]
 [ext_resource type="PackedScene" uid="uid://56kr68xk13v7" path="res://Bench.tscn" id="2_jcvvf"]
+[ext_resource type="Resource" uid="uid://kfcfur5jhmt8" path="res://Drop Tables/MapResources.tres" id="3_q4ifv"]
 [ext_resource type="Shader" uid="uid://cadnte8s5ipk7" path="res://addons/lit/shaders/receiver/lit_receiver_fast.gdshader" id="5_fhks6"]
 [ext_resource type="Texture2D" uid="uid://duwbmts2hdam" path="res://Images/Tiles.png" id="6_q657w"]
 [ext_resource type="Script" uid="uid://cekuun21ika3v" path="res://addons/lit/nodes/lit_tile_map_layer.gd" id="7_nevmg"]
@@ -98,6 +99,7 @@ enemy_spawn_interval = 1.0
 spawn_points_node = NodePath("Spawn Points")
 bench = ExtResource("2_jcvvf")
 bench_location = NodePath("BenchLocation")
+resources = ExtResource("3_q4ifv")
 
 [node name="Background" type="TileMapLayer" parent="." unique_id=1698974514]
 z_index = -2

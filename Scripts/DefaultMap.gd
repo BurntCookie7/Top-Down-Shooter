@@ -8,16 +8,24 @@ extends Node2D
 @export var bench_location: Node2D
 @export var resources: DropTable
 var spawn_points: Array[Node2D]
+var is_boss_level: bool
+var boss_killed: bool
 var enemies_spawned: int = 0
 @onready var enemies_container = get_parent().enemies_container
 @onready var enemies: DropTable = Global.map_container.enemy_selection
+@onready var bosses: DropTable = Global.map_container.boss_selection
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	enemies_spawned = 0
-	bench_location.hide()
-	for child in spawn_points_node.get_children():
-		spawn_points.append(child)
-	setup_timers()
+	if Global.wins % 5 == 0:
+		is_boss_level = true
+	if is_boss_level:
+		spawn_boss()
+	else:
+		enemies_spawned = 0
+		bench_location.hide()
+		for child in spawn_points_node.get_children():
+			spawn_points.append(child)
+		setup_timers()
 	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
@@ -38,11 +46,16 @@ func setup_timers():
 	add_child(spawn_timer)
 	var resource_timer: Timer = Timer.new()
 	resource_timer.name = "ResourceTimer"
-	resource_timer.wait_time = 3.0
+	resource_timer.wait_time = 2.0
 	resource_timer.timeout.connect(spawn_resources)
 	resource_timer.autostart = true
 	add_child(resource_timer)
-	
+
+func spawn_boss():
+	if is_boss_level:
+		var boss = bosses.get_random().instantiate()
+		
+
 func spawn_timer_out():
 	if Global.enemies_active:
 		if enemies_spawned < enemy_amount:

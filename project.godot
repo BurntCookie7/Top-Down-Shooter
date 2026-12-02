@@ -38,6 +38,7 @@ enabled=PackedStringArray("res://addons/TweenSuite/plugin.cfg", "res://addons/ac
 [global_group]
 
 Persist=""
+Pullable=""
 
 [input]
 
@@ -114,6 +115,7 @@ F={
 
 textures/canvas_textures/default_texture_filter=0
 rendering_device/driver.windows="d3d12"
+textures/default_filters/anisotropic_filtering_level=0
 
 [shader_globals]
 

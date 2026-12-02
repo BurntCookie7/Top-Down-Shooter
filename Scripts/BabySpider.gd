@@ -1,9 +1,7 @@
 extends RigidBody2D
 @onready var particles: GPUParticles2D = $GPUParticles2D
-@onready var timer: Timer = $Timer
 @onready var sprite: LitSprite2D = $Sprite2D
 @onready var audio: AudioStreamPlayer = $AudioStreamPlayer
-@onready var range: Sprite2D = $Area2D/Sprite2D2
 @onready var collision: CollisionShape2D = $CollisionShape2D
 
 const friction = 0

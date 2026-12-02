@@ -2,9 +2,7 @@ extends CharacterBody2D
 @onready var sprites: Node2D = $Sprites
 @onready var collision: CollisionShape2D = $CollisionShape2D
 @onready var camera: Camera2D = $Camera2D
-@onready var bullet_spawn_position: Node2D = $AnimatedSprite2D/BulletSpawnPosition
-@onready var gun_sounds: AudioStreamPlayer = $AnimatedSprite2D/GunSounds
-@onready var grenade_spawn_position: Node2D = $AnimatedSprite2D/GrenadeSpawnPosition
+@onready var grenade_spawn_position: Node2D = $GrenadeSpawnPosition
 @onready var death_screen: Control = $"../CanvasLayer/DeathScreen"
 @onready var consumable_duration: Timer = $ConsumableDuration
 @onready var gun_holder: Node2D = $Gun
@@ -34,7 +32,7 @@ var current_bench: Node2D = null
 var sitting_position = null
 var aiming: bool = false
 var bullets_shot: int = 1
-var gems_pulling: Array[Area2D]
+var pulling: Array[Area2D]
 var in_menu: bool = false
 var selection_index: int = 0
 var active_consumable: ConsumableData = null
@@ -55,7 +53,7 @@ func _input(event: InputEvent) -> void:
 			if event is InputEventMouseMotion:
 				turn_amount += event.relative.x
 	
-	if event.is_action_pressed("ESC") and not death_screen.visible and not is_instance_valid(Global.canvas_layer.get_node("GrenadeMenu")):
+	if event.is_action_pressed("ESC") and not death_screen.visible and not in_menu:
 		if not in_menu:
 			pause_menu.show()
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
@@ -85,7 +83,7 @@ func _process(delta: float) -> void:
 	pass
 
 func _physics_process(delta: float) -> void:
-	pull_gems(delta)
+	pull(delta)
 	handle_camera_mode()
 	if control_mode != Control_Mode.get(Global.player_control_mode):
 		control_mode = Control_Mode.get(Global.player_control_mode)
@@ -272,17 +270,18 @@ func play_anim(anim: StringName):
 	for sprite in sprites.get_children():
 		sprite.play(anim)
 
-func pull_gems(delta):
-	for gem in gems_pulling:
-		if is_instance_valid(gem):
-			gem.look_at(global_position)
-			gem.global_position = gem.global_position.move_toward(global_position, (gem.speed * delta) * (Global.pickup_speed * delta))
-			gem.speed += 5
+func pull(delta):
+	for item in pulling:
+		if is_instance_valid(item):
+			if "speed" in item:
+				item.look_at(global_position)
+				item.global_position = item.global_position.move_toward(global_position, item.speed * Global.pickup_speed * delta)
+				item.speed += 0.5
 
 func _on_pickup_range_area_entered(area: Area2D) -> void:
-	if area.is_in_group("Gem"):
+	if area.is_in_group("Pullable"):
 		if area.can_pickup:
-			gems_pulling.append(area)
+			pulling.append(area)
 
 
 func _on_consumable_duration_timeout() -> void:

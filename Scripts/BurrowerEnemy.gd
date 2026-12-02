@@ -1,7 +1,7 @@
 extends CharacterBody2D
 @onready var navigation: NavigationAgent2D = $NavigationAgent2D
 @onready var player = get_tree().get_first_node_in_group("Player")
-@onready var attack_area: Area2D = $Area2D
+@onready var attack_area: Area2D = $AttackRange
 @onready var collision: CollisionShape2D = $CollisionShape2D
 @onready var burrow_particles: GPUParticles2D = $BurrowParticles
 @export var SPEED: float = 100.0

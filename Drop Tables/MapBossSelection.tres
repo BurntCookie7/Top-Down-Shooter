@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="DropTable" format=3 uid="uid://htm7ia1dn2fr"]
+
+[ext_resource type="Script" uid="uid://i4o22xyau85o" path="res://Resources/DropTable.gd" id="1_hs5g7"]
+
+[resource]
+script = ExtResource("1_hs5g7")
+metadata/_custom_type_script = "uid://i4o22xyau85o"

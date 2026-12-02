@@ -18,7 +18,7 @@ func _on_body_entered(body: Node2D) -> void:
 	if can_pickup:
 		if body.is_in_group("Player"):
 			Global.gem_balance += Global.pickup_amount
-			Global.player.gems_pulling.erase(self)
+			Global.player.pulling.erase(self)
 			queue_free()
 
 

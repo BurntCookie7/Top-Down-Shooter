@@ -124,6 +124,7 @@ visible = false
 layout_mode = 2
 
 [node name="Arachnophobia" type="Label" parent="Panel/VBoxContainer/GeneralSettings" unique_id=114640642]
+visible = false
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 23.0
