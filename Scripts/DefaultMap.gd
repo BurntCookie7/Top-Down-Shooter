@@ -1,6 +1,6 @@
 extends Node2D
 
-@export var enemy_amount: int
+
 @export var nav_region: NavigationRegion2D
 @export var enemy_spawn_interval: float
 @export var spawn_points_node: Node
@@ -11,6 +11,7 @@ var spawn_points: Array[Node2D]
 var is_boss_level: bool
 var boss_killed: bool
 var enemies_spawned: int = 0
+var enemy_amount: int = 3
 @onready var enemies_container = get_parent().enemies_container
 @onready var enemies: DropTable = Global.map_container.enemy_selection
 @onready var bosses: DropTable = Global.map_container.boss_selection
@@ -21,18 +22,21 @@ func _ready() -> void:
 	if is_boss_level:
 		spawn_boss()
 	else:
-		enemies_spawned = 0
-		bench_location.hide()
-		for child in spawn_points_node.get_children():
-			spawn_points.append(child)
 		setup_timers()
+	enemies_spawned = 0
+	bench_location.hide()
 	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
-	if Global.enemies_killed >= enemy_amount:
-		if Global.won_round:
-			pass
-		else:
+	if not is_boss_level:
+		if Global.enemies_killed >= enemy_amount:
+			if Global.won_round:
+				pass
+			else:
+				spawn_bench()
+				Global.won_round = true
+	else:
+		if boss_killed:
 			spawn_bench()
 			Global.won_round = true
 
@@ -53,7 +57,8 @@ func setup_timers():
 
 func spawn_boss():
 	if is_boss_level:
-		var boss = bosses.get_random().instantiate()
+		var boss = bosses.pick_item().instantiate()
+		enemies_container.add_child(boss)
 		
 
 func spawn_timer_out():

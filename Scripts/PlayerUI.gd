@@ -44,17 +44,20 @@ func _process(delta: float) -> void:
 func _physics_process(delta: float) -> void:
 	if is_instance_valid(boss):
 		boss_found = true
-		boss_health.max_value = boss.max_health
+		boss_health.max_value = boss.health_bar.max_value
 		if not boss_health.visible or not boss_name.visible:
 			boss_health.show()
 			boss_name.show()
+	else:
+		boss_name.hide()
+		boss_health.hide()
 	handle_consumable_selection()
 	ammo.text = "Ammo: " + str(Global.player.ammunition_remaining) + "/" + str(Global.player.max_ammunition)
 	reserves.text = "Reserves: " + str(Global.player.reserves)
 	health_bar.max_value = Global.player_max_health
 	label.text = str(Global.player_health)
 	health_bar.value = Global.player_health
-	round_counter.text = "Round: " + str(Global.wins) + "/5"
+	round_counter.text = "Round: " + str(Global.wins)
 	grenades_label.text = "Grenades: " + str(Global.player.grenades) + "/" + str(int(Global.player_max_grenades))
 
 func manual_update():

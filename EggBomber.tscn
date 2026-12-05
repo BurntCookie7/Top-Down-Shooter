@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://bmivrm7wiw7ab"]
 
 [ext_resource type="Script" uid="uid://cpkn4e7ql15tp" path="res://Scripts/EggBomber.gd" id="1_1i1kt"]
-[ext_resource type="Resource" uid="uid://djf2whtuldb5v" path="res://Drop Tables/BurrowerDrops.tres" id="2_1i1kt"]
+[ext_resource type="Resource" uid="uid://chpybbgau80h0" path="res://Drop Tables/GrenadierDrops.tres" id="2_c7sqm"]
 [ext_resource type="PackedScene" uid="uid://bxhel732gm3fl" path="res://BabySpider.tscn" id="3_0nwfv"]
 [ext_resource type="Shader" uid="uid://cadnte8s5ipk7" path="res://addons/lit/shaders/receiver/lit_receiver_fast.gdshader" id="3_ml7gf"]
 [ext_resource type="Texture2D" uid="uid://dsaskgxq1jxxx" path="res://Images/Grub.png" id="4_0nwfv"]
@@ -113,8 +113,7 @@ radius = 45.01111
 
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=1850996865 groups=["Enemy"]]
 script = ExtResource("1_1i1kt")
-drops = ExtResource("2_1i1kt")
-total_health = 150
+drops = ExtResource("2_c7sqm")
 hit_color = Color(0, 1, 0, 1)
 baby = ExtResource("3_0nwfv")
 

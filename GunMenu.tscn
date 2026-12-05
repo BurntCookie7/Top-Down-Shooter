@@ -11,6 +11,8 @@
 [ext_resource type="Resource" uid="uid://d3dmsknmvlmi5" path="res://GunData/MP5.tres" id="9_sy3hk"]
 [ext_resource type="FontFile" uid="uid://ye48oxluhm2o" path="res://Fonts/Vipnagorgialla Rg It.otf" id="10_4egsl"]
 [ext_resource type="PackedScene" uid="uid://cf8bvb50um8a6" path="res://MP5Arm.tscn" id="10_kb4kb"]
+[ext_resource type="Resource" uid="uid://cw2kp6mwxg7" path="res://GunData/Flamethrower.tres" id="11_5tvrj"]
+[ext_resource type="PackedScene" uid="uid://db4ka03v1umjj" path="res://FlamethrowerArm.tscn" id="12_2ch36"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g4v7s"]
 bg_color = Color(0.2653605, 0.26536053, 0.26536041, 1)
@@ -205,6 +207,16 @@ image = ExtResource("6_0mmvf")
 gun_scene = ExtResource("10_kb4kb")
 Inspector = NodePath("../../../Inspector")
 Description = "Submachine gun, fires more bullets than the pistol or shotgun overall but the bullets each do less damage"
+unlocked = true
+
+[node name="Flamethrower" parent="Panel/ScrollContainer/HBoxContainer" unique_id=2097969439 node_paths=PackedStringArray("Inspector") instance=ExtResource("3_10jcf")]
+layout_mode = 2
+gun_data = ExtResource("11_5tvrj")
+identifier = &"Flamethrower"
+image = ExtResource("6_0mmvf")
+gun_scene = ExtResource("12_2ch36")
+Inspector = NodePath("../../../Inspector")
+Description = "A Flamethrower, deals continuous damage to anything within its own range"
 unlocked = true
 
 [node name="Offset2" type="Control" parent="Panel/ScrollContainer/HBoxContainer" unique_id=1864011224]

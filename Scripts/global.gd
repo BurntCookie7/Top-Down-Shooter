@@ -13,9 +13,10 @@ var player: Node2D
 var map_container: Node
 var map: Node2D
 var wins: int = 1
-var cycle: int = 0
-var rounds: int = 5
+var map_index: int = 0
+var total_rounds: int = 5
 var loops: int = 1
+var enemy_amount: int = 1
 var player_max_grenades = 3
 var player_control_mode: String = "Mouse_Turn"
 var enemy_damage_mult = 1.0
@@ -29,7 +30,6 @@ var grenade_scene: PackedScene = preload("res://Grenade.tscn")
 var canvas_layer = null
 var turn_sensitivity: float = 1.0
 var upgrade_reroll_chance = 0.0
-#var global_path = ProjectSettings.globalize_path("res://")
 var save_path = "user://SaveData.cfg"
 var egg_bombers_killed: int = 0
 var area_bombers_killed: int = 0
@@ -86,8 +86,8 @@ func restart():
 	player_health = 100
 	player_max_health = 100
 	wins = 1
-	cycle = 0
-	rounds = 5
+	map_index = 0
+	total_rounds = 5
 	loops = 1
 	grenade_radius = 0
 	player_max_grenades = 3

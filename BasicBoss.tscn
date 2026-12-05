@@ -78,13 +78,18 @@ corner_radius_bottom_left = 1
 
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=1850996865 groups=["Boss"]]
 script = ExtResource("1_q5fn4")
+SPEED = 50.0
 drops = ExtResource("2_x3e28")
+total_health = 300
 hit_color = Color(1, 0, 0, 1)
 bullet_scene = ExtResource("3_bq7ub")
+damage = 10
+is_boss = true
 
 [node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=163597588]
 material = SubResource("ShaderMaterial_s3sw0")
 rotation = -1.5707964
+scale = Vector2(1.6271996, 1.6271996)
 sprite_frames = SubResource("SpriteFrames_g4v7s")
 frame_progress = 0.5525355
 offset = Vector2(0, 8.495)
@@ -108,9 +113,11 @@ wait_time = 0.5
 autostart = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1418133407]
+scale = Vector2(1.6271996, 1.6271996)
 shape = SubResource("CapsuleShape2D_yf5fn")
 
 [node name="Node2D" type="Node2D" parent="." unique_id=31531383]
+scale = Vector2(1.6271996, 1.6271996)
 
 [node name="ProgressBar" type="ProgressBar" parent="Node2D" unique_id=1631956121]
 visible = false

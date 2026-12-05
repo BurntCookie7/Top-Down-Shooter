@@ -254,17 +254,26 @@ func finish_bench():
 	in_menu = false
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	Global.enemies_killed = 0
-	if Global.wins >= Global.rounds:
-		if Global.cycle >= len(Global.map_container.map_cycle) - 1:
-			Global.cycle = 0
+	if Global.wins % 5 == 0:
+		if Global.map_index >= len(Global.map_container.map_cycle) - 1:
+			Global.map_index = 0
 			Global.loops += 1
 		else:
-			Global.cycle += 1
-		Global.wins = 1
-		Global.map_container.load_new_map(Global.map_container.map_cycle[Global.cycle])
-	else:
-		Global.map_container.load_new_map(Global.map_container.map_cycle[Global.cycle])
-		Global.wins += 1
+			Global.map_index += 1
+	Global.wins += 1
+	Global.map_container.load_new_map(Global.map_container.map_cycle[Global.map_index])
+		
+	#if Global.wins >= Global.total_rounds:
+		#if Global.map_index >= len(Global.map_container.map_cycle) - 1:
+			#Global.map_index = 0
+			#Global.loops += 1
+		#else:
+			#Global.map_index += 1
+		#Global.wins = 1
+		#Global.map_container.load_new_map(Global.map_container.map_cycle[Global.map_index])
+	#else:
+		#Global.map_container.load_new_map(Global.map_container.map_cycle[Global.map_index])
+		#Global.wins += 1
 
 func play_anim(anim: StringName):
 	for sprite in sprites.get_children():

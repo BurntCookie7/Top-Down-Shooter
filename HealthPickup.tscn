@@ -46,7 +46,7 @@ lit_version = "1.1.7"
 emissive_strength = 0.1
 receiver_mask = 2
 
-[node name="LitPointLight2D" type="Node2D" parent="." unique_id=1599105609]
+[node name="LitPointLight2D" type="Node2D" parent="." unique_id=1599105609 groups=["Pullable"]]
 script = ExtResource("5_o0grg")
 lit_version = "1.1.7"
 color = Color(0, 0.470434, 0, 1)

@@ -1,0 +1,98 @@
+[gd_scene format=4 uid="uid://db4ka03v1umjj"]
+
+[ext_resource type="Script" uid="uid://y4r8c3kmtdq" path="res://GunData/FlameThrower.gd" id="1_n7ncy"]
+[ext_resource type="Shader" uid="uid://cadnte8s5ipk7" path="res://addons/lit/shaders/receiver/lit_receiver_fast.gdshader" id="2_cmpnx"]
+[ext_resource type="Resource" uid="uid://cw2kp6mwxg7" path="res://GunData/Flamethrower.tres" id="2_n7ncy"]
+[ext_resource type="Texture2D" uid="uid://bk2u8ltmhd1gy" path="res://Images/Flamethrower.png" id="3_4jfuk"]
+[ext_resource type="Script" uid="uid://drrhypxeb6nsg" path="res://addons/lit/nodes/lit_sprite_2d.gd" id="4_q3se0"]
+[ext_resource type="AudioStream" uid="uid://bh11w6j8udt6h" path="res://Audio/Gunshot.mp3" id="5_tt4pp"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_oq81v"]
+shader = ExtResource("2_cmpnx")
+shader_parameter/emissive_strength = 0.0
+shader_parameter/receiver_mask = 1
+shader_parameter/receiver_z = 0
+shader_parameter/receiver_layer = 0
+shader_parameter/self_shadow = false
+shader_parameter/self_rect_count = 0
+shader_parameter/self_rects = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/specular_strength = 0.5
+shader_parameter/specular_k = 32.0
+shader_parameter/has_specular_map = false
+shader_parameter/metallic_value = 0.0
+shader_parameter/roughness_value = 1.0
+shader_parameter/shadow_steps = 64
+shader_parameter/shadow_min_step = 0.2
+shader_parameter/shadow_ramp = 0.0
+shader_parameter/directional_horizontal_scale = 32.0
+
+[sub_resource type="Gradient" id="Gradient_sdj3u"]
+offsets = PackedFloat32Array(0.20645161, 0.65806454, 0.7677419)
+colors = PackedColorArray(0.7294118, 0.3137255, 0, 1, 0.7294118, 0.3137255, 0, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_57qmd"]
+gradient = SubResource("Gradient_sdj3u")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.42450142, 0.3931624)
+
+[sub_resource type="Curve" id="Curve_k4sne"]
+_limits = [0.0, 2.0, 0.0, 1.0]
+_data = [Vector2(0.25177303, 0.9948275), 0.0, 0.0, 0, 0, Vector2(1, 2), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_ccq60"]
+curve = SubResource("Curve_k4sne")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_yf5fn"]
+particle_flag_disable_z = true
+spread = 27.468
+initial_velocity_min = 76.47
+initial_velocity_max = 114.71
+angular_velocity_min = 152.46999
+angular_velocity_max = 203.28998
+gravity = Vector3(0, 0, 0)
+scale_min = 0.5
+scale_max = 1.1
+scale_curve = SubResource("CurveTexture_ccq60")
+hue_variation_min = 0.32999998
+hue_variation_max = 0.37999997
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_g4v7s"]
+points = PackedVector2Array(0, 0, -50, 172.355, 50, 172.355)
+
+[node name="Node2D" type="Node2D" unique_id=249053257]
+z_index = 1
+script = ExtResource("1_n7ncy")
+data = ExtResource("2_n7ncy")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=748523878]
+material = SubResource("ShaderMaterial_oq81v")
+position = Vector2(-1, 19)
+texture = ExtResource("3_4jfuk")
+script = ExtResource("4_q3se0")
+lit_version = "1.1.7"
+
+[node name="GunSounds" type="AudioStreamPlayer" parent="." unique_id=262058064]
+stream = ExtResource("5_tt4pp")
+max_polyphony = 50
+
+[node name="BulletSpawnPosition" type="Node2D" parent="." unique_id=1618825523]
+position = Vector2(0, 48)
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=1199465528]
+position = Vector2(0, 61)
+rotation = 1.5707964
+emitting = false
+amount = 20
+texture = SubResource("GradientTexture2D_57qmd")
+speed_scale = 2.0
+process_material = SubResource("ParticleProcessMaterial_yf5fn")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=997093716]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1294082504]
+shape = SubResource("ConvexPolygonShape2D_g4v7s")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="ConsumableData" format=3 uid="uid://djkud15laf82"]
+
+[ext_resource type="Texture2D" uid="uid://cjgl5o713mve" path="res://Images/Shield.png" id="1_fgon5"]
+[ext_resource type="Script" uid="uid://bd2ql44krcm2" path="res://Resources/StatModifier.gd" id="1_n3c6w"]
+[ext_resource type="Script" uid="uid://co7orclhtquai" path="res://Resources/ConsumableData.gd" id="2_fgon5"]
+
+[sub_resource type="Resource" id="Resource_fgon5"]
+script = ExtResource("1_n3c6w")
+stat = &"player_health"
+amount = 99999999.0
+metadata/_custom_type_script = "uid://bd2ql44krcm2"
+
+[resource]
+script = ExtResource("2_fgon5")
+id = &"Invincibility"
+title = &"Invincibility"
+description = "Grants the player invincibility (No damage taken) for a short time."
+icon = ExtResource("1_fgon5")
+modifiers = Array[ExtResource("1_n3c6w")]([SubResource("Resource_fgon5")])
+price = 30
+duration = 3.0
+metadata/_custom_type_script = "uid://co7orclhtquai"

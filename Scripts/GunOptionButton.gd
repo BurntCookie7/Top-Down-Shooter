@@ -14,14 +14,17 @@ extends Control
 @export var unlocked: bool = false
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	unlocked = Global.unlocks.get(identifier)
-	if unlocked:
+	if identifier in Global.unlocks:
+		unlocked = Global.unlocks.get(identifier)
+		if unlocked:
+			equip.disabled = false
+			texture_rect.modulate = Color(1.0, 1.0, 1.0, 1.0)
+		else:
+			equip.disabled = true
+			texture_rect.modulate = Color(0.0, 0.0, 0.0, 1.0)
+	else:
 		equip.disabled = false
 		texture_rect.modulate = Color(1.0, 1.0, 1.0, 1.0)
-	else:
-		equip.disabled = true
-		texture_rect.modulate = Color(0.0, 0.0, 0.0, 1.0)
-		
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

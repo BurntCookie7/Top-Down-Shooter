@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="GunData" format=3 uid="uid://cw2kp6mwxg7"]
+
+[ext_resource type="Script" uid="uid://b6krkmybythfi" path="res://Resources/GunData.gd" id="1_4ii4x"]
+
+[resource]
+script = ExtResource("1_4ii4x")
+name = &"Flamethrower"
+bullet_damage = 10
+default_capacity = 300
+metadata/_custom_type_script = "uid://b6krkmybythfi"

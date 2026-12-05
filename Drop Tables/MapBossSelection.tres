@@ -1,7 +1,11 @@
 [gd_resource type="Resource" script_class="DropTable" format=3 uid="uid://htm7ia1dn2fr"]
 
 [ext_resource type="Script" uid="uid://i4o22xyau85o" path="res://Resources/DropTable.gd" id="1_hs5g7"]
+[ext_resource type="PackedScene" uid="uid://c61e8uagsm5r2" path="res://BasicBoss.tscn" id="2_2qwcg"]
 
 [resource]
 script = ExtResource("1_hs5g7")
+table = Dictionary[PackedScene, float]({
+ExtResource("2_2qwcg"): 1.0
+})
 metadata/_custom_type_script = "uid://i4o22xyau85o"

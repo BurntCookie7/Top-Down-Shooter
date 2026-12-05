@@ -292,7 +292,7 @@ position = Vector2(396, 13)
 rotation = 0.87331265
 
 [node name="Area2D8" parent="." unique_id=1986861196 instance=ExtResource("21_3jsic")]
-position = Vector2(411.00003, 58)
+position = Vector2(435.00003, -19)
 rotation = 0.07064639
 
 [node name="Area2D9" parent="." unique_id=1215252506 instance=ExtResource("21_3jsic")]

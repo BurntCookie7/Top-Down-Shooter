@@ -76,17 +76,24 @@ func drop_item():
 
 
 func shoot():
-	var bullet: Area2D = bullet_scene.instantiate()
-	bullet.collision_layer = 2
-	bullet.collision_mask = 2
-	bullet.shot_by_enemy = true
-	bullet.damage = damage
+	await Global.wait(5)
 	gun_sounds.pitch_scale = randf_range(0.9, 1.1)
 	gun_sounds.play()
-	bullet.rotation_degrees = rotation_degrees
-	get_tree().root.add_child(bullet)
-	bullet.global_position = bullet_spawn_position.global_position
-
+	spawn_bullets()
+		
+func spawn_bullets():
+	var rotation_offset: float = -10
+	for i in range(3):
+		var bullet = bullet_scene.instantiate()
+		bullet.collision_layer = 2
+		bullet.collision_mask = 2
+		bullet.rotation_degrees = rotation_degrees
+		bullet.rotation_degrees += rotation_offset
+		bullet.shot_by_enemy = true
+		bullet.damage = damage
+		get_tree().root.add_child(bullet)
+		bullet.global_position = bullet_spawn_position.global_position
+		rotation_offset += 10
 
 
 func manage_shooting():

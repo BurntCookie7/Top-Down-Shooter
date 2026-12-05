@@ -11,6 +11,7 @@ extends CharacterBody2D
 @export var hit_color: Color = Color()
 @export var bullet_scene: PackedScene
 @export var damage: int = 5
+@export var is_boss: bool = false
 @onready var health_bar: ProgressBar = $Node2D/ProgressBar
 @onready var shot_sound = preload("res://Audio/Gunshot.mp3")
 var health: int
@@ -67,6 +68,8 @@ func manage_health():
 		drop_item()
 		Global.enemies_killed += 1
 		drops.drop_gems(global_position)
+		if is_boss:
+			Global.map.boss_killed = true
 		queue_free()
 
 func drop_item():

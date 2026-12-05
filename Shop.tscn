@@ -229,7 +229,7 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -326.0
+offset_left = -111.0
 offset_top = 15.0
 offset_right = 120.0
 offset_bottom = 124.0
@@ -251,6 +251,37 @@ layout_mode = 2
 theme_override_constants/separation = 34
 
 [node name="Buffer" type="Control" parent="Panel/Consumables/ScrollContainer/Control" unique_id=1955283493]
+layout_mode = 2
+
+[node name="Single Purchase" type="Panel" parent="Panel" unique_id=1455951475]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -326.0
+offset_top = 15.0
+offset_right = -117.0
+offset_bottom = 124.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_cv2iv")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Panel/Single Purchase" unique_id=274286585]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 4
+
+[node name="Control" type="HBoxContainer" parent="Panel/Single Purchase/ScrollContainer" unique_id=1632803416]
+layout_mode = 2
+theme_override_constants/separation = 34
+
+[node name="Buffer" type="Control" parent="Panel/Single Purchase/ScrollContainer/Control" unique_id=930517275]
 layout_mode = 2
 
 [node name="Label" type="Label" parent="Panel" unique_id=161378147]
