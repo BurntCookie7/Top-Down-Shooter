@@ -1,6 +1,6 @@
 # Top Down Shooter
 
-**V 0.8.0**
+**V 0.8.5**
 
 Survive the round, upgrade at the bench, survive as long as you can.
 
@@ -15,14 +15,14 @@ This is a top-down roguelike shooter built in Godot. Fight through waves of enem
 
 ## Features
 
-- **Aim-to-shoot combat** with limited ammo, reserves, and manual reloading
+- **Top Down combat** with limited ammo, reserves, and manual reloading
 - **Grenades** for stronger attacks
 - **Enemies that follow you** and shoot back
 - **Roguelike progression:** clear a round, sit at a bench, and buy upgrades at the shop
 - **Looping map cycle** runs keep going as long as you survive
 - **Dynamic lighting** muzzle flash and lit sprites
 - **Two control schemes:** mouse turning or keyboard turning, with adjustable turn sensitivity
-- **Arachnophobia mode** for players who would rather not see the spiders
+- **Two camera modes:** fixed camera or a turning camera
 
 ## Installation
 
@@ -32,7 +32,7 @@ This is a top-down roguelike shooter built in Godot. Fight through waves of enem
 2. Extract the zipped file
 3. Open the project.godot file
 
-**Requirements:** Godot [4.7.2], [Windows, Mac, Linux (Any OS Godot 4.7.2 supports)]
+**Requirements:** Godot [4.7.2/4.6.0], [Windows, Mac, Linux (Any OS Godot 4.7.2 supports)]
 
 ### Run from Compiled
 
