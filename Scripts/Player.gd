@@ -209,7 +209,19 @@ func apply_upgrade(upgrade:UpgradeData, button):
 		else:
 			push_warning("Upgrade stat not found: " + str(mod.stat))
 			continue
-		target.set(mod.stat, target.get(mod.stat) + mod.amount)
+		if mod.stat in target:
+			match mod.operation:
+				mod.Operation.ADD:
+					target.set(mod.stat, target.get(mod.stat) + mod.amount)
+				mod.Operation.SUBTRACT:
+					target.set(mod.stat, target.get(mod.stat) - mod.amount)
+				mod.Operation.MULTIPLY:
+					target.set(mod.stat, target.get(mod.stat) * mod.amount)
+				mod.Operation.DIVIDE:
+					if mod.amount != 0.0:
+						target.set(mod.stat, target.get(mod.stat) / mod.amount)
+				mod.Operation.SET:
+					target.set(mod.stat, mod.amount)
 		button.queue_free()
 
 func apply_consumable(consumable:ConsumableData):

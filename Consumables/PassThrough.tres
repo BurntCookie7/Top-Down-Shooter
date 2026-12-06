@@ -1,11 +1,20 @@
 [gd_resource type="Resource" script_class="ConsumableData" format=3 uid="uid://cfqbp7e7gefjt"]
 
+[ext_resource type="Texture2D" uid="uid://cde78qswx4o5h" path="res://Images/Ghost.png" id="1_8sine"]
 [ext_resource type="Script" uid="uid://bd2ql44krcm2" path="res://Resources/StatModifier.gd" id="1_ph0xy"]
 [ext_resource type="Script" uid="uid://co7orclhtquai" path="res://Resources/ConsumableData.gd" id="2_8sine"]
+
+[sub_resource type="Resource" id="Resource_8sine"]
+script = ExtResource("1_ph0xy")
+metadata/_custom_type_script = "uid://bd2ql44krcm2"
 
 [resource]
 script = ExtResource("2_8sine")
 id = &"PassThrough"
-title = &"Pass Through"
+title = &"Ghost"
 description = "Allows the player to walk through walls and enemies without collision for a short time"
+icon = ExtResource("1_8sine")
+modifiers = Array[ExtResource("1_ph0xy")]([SubResource("Resource_8sine")])
+price = 40
+duration = 2.0
 metadata/_custom_type_script = "uid://co7orclhtquai"

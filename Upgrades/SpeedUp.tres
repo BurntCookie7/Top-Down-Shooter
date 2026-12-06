@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3 uid="uid://bx5jdp8ws5lmq"]
+
+[ext_resource type="Script" uid="uid://bd2ql44krcm2" path="res://Resources/StatModifier.gd" id="1_6kccu"]
+[ext_resource type="Texture2D" uid="uid://c3obwiodlgntg" path="res://Images/SpeedUp.png" id="1_377fx"]
+[ext_resource type="Script" uid="uid://c524q2ho8bja3" path="res://Resources/UpgradeData.gd" id="2_377fx"]
+
+[sub_resource type="Resource" id="Resource_7ju7v"]
+script = ExtResource("1_6kccu")
+stat = &"speed_mult"
+amount = 0.5
+metadata/_custom_type_script = "uid://bd2ql44krcm2"
+
+[resource]
+script = ExtResource("2_377fx")
+id = &"SpeedUp"
+title = "Speed Up"
+description = "Increases player speed
+"
+icon = ExtResource("1_377fx")
+modifiers = Array[ExtResource("1_6kccu")]([SubResource("Resource_7ju7v")])
+price = 6
+metadata/_custom_type_script = "uid://c524q2ho8bja3"

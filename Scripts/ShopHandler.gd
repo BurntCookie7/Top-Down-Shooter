@@ -5,12 +5,14 @@ extends Control
 @onready var continue_button: Button = $Panel/Inspector/Continue
 @onready var gems_balance: Label = $Panel/Gems/Label
 @onready var ConsumableHbox: HBoxContainer = $Panel/Consumables/ScrollContainer/Control
+@onready var SingleHbox: HBoxContainer = $"Panel/Single Purchase/ScrollContainer/Control"
 
 @export var upgrade_button: PackedScene
 @export var upgrade_table: BenchTable
 @export var consumable_button: PackedScene
 @export var consumable_options: Array[ConsumableData]
-
+@export var single_purchase_options: BenchTable
+@export var single_purchase_button: PackedScene
 var upgrade_options: Array[UpgradeData]
 var option = null
 var chosen_upgrade = null
@@ -21,6 +23,7 @@ func _ready() -> void:
 	for i in range(Global.upgrades):
 		create_button()
 	create_consumable_buttons()
+	create_single_purchase_button()
 	Hbox.add_child(Control.new())
 	Global.player.in_menu = true
 	Global.player.state = Global.State.SITTING
@@ -52,3 +55,11 @@ func create_consumable_buttons():
 		button_instance.setup(consumable_options[i])
 		ConsumableHbox.add_child(button_instance)
 		button_instance.selected.connect(inspector.button_selected)
+		
+func create_single_purchase_button():
+	var data = single_purchase_options.pick_random()
+	var button_instance: Control = single_purchase_button.instantiate()
+	button_instance.setup(data)
+	button_instance.selected.connect(inspector.button_selected)
+	SingleHbox.add_child(button_instance)
+	

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="BenchTable" format=3 uid="uid://buuf7ptgio76k"]
+
+[ext_resource type="Script" uid="uid://ycumbst7jav1" path="res://Resources/BenchTable.gd" id="1_4k8gm"]
+[ext_resource type="Script" uid="uid://c524q2ho8bja3" path="res://Resources/UpgradeData.gd" id="2_dw4jw"]
+[ext_resource type="Resource" uid="uid://c0e0p1ga6rnad" path="res://Upgrades/OneTimePurchase/PriceDecrease.tres" id="3_dw4jw"]
+
+[resource]
+script = ExtResource("1_4k8gm")
+table = Dictionary[ExtResource("2_dw4jw"), float]({
+ExtResource("3_dw4jw"): 1.0
+})
+metadata/_custom_type_script = "uid://ycumbst7jav1"

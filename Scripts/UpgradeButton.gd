@@ -5,7 +5,7 @@ extends Control
 @onready var button: Button = $Button
 @onready var price_label: Label = $Button/Gems/Price
 
-signal selected(upgrade, button, type)
+signal selected(upgrade, button, type, single_purchase)
 
 var data: UpgradeData
 var price: int
@@ -13,7 +13,7 @@ var price: int
 func setup(upgrade: UpgradeData) -> void:
 	data = upgrade
 	if data.title in Global.upgrade_prices:
-		price = Global.upgrade_prices[data.title]
+		price = Global.upgrade_prices[data.title] * Global.price_mult
 	else:
 		price = data.price
 		Global.upgrade_prices[data.title] = price
@@ -27,7 +27,7 @@ func _ready() -> void:
 	return
 
 func _on_button_pressed() -> void:
-	selected.emit(data, self, "Upgrade")
+	selected.emit(data, self, "Upgrade", data.single_purchase)
 	
 func update_price():
 	Global.upgrade_prices[data.title] += Global.price_increase_interval

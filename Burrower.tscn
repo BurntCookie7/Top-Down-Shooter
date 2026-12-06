@@ -60,7 +60,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_u2qli")
 }],
-"loop": 1,
+"loop": true,
 "name": &"Eggs",
 "speed": 5.0
 }, {
@@ -71,7 +71,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_drduj")
 }],
-"loop": 1,
+"loop": true,
 "name": &"arachnophobia",
 "speed": 2.0
 }, {
@@ -82,7 +82,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_dkils")
 }],
-"loop": 1,
+"loop": true,
 "name": &"default",
 "speed": 1.5
 }]

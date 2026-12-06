@@ -2,10 +2,18 @@
 
 [ext_resource type="Script" uid="uid://i4o22xyau85o" path="res://Resources/DropTable.gd" id="1_hs5g7"]
 [ext_resource type="PackedScene" uid="uid://c61e8uagsm5r2" path="res://BasicBoss.tscn" id="2_2qwcg"]
+[ext_resource type="PackedScene" uid="uid://5w2vhkvxf2cx" path="res://GrenadierBoss.tscn" id="3_p8tlc"]
+[ext_resource type="PackedScene" uid="uid://dl80rrhn56vfg" path="res://ShotgunnerBoss.tscn" id="4_rudq2"]
+[ext_resource type="PackedScene" uid="uid://d2uynbynh2s0r" path="res://AreaBomberBoss.tscn" id="5_eosyi"]
+[ext_resource type="PackedScene" uid="uid://bfy70e6e2gs57" path="res://BurrowerBoss.tscn" id="6_sd3uj"]
 
 [resource]
 script = ExtResource("1_hs5g7")
 table = Dictionary[PackedScene, float]({
-ExtResource("2_2qwcg"): 1.0
+ExtResource("2_2qwcg"): 1.0,
+ExtResource("3_p8tlc"): 1.0,
+ExtResource("4_rudq2"): 1.0,
+ExtResource("5_eosyi"): 1.0,
+ExtResource("6_sd3uj"): 1.0
 })
 metadata/_custom_type_script = "uid://i4o22xyau85o"

@@ -7,3 +7,4 @@ class_name UpgradeData extends Resource
 @export var icon: Texture2D
 @export var modifiers: Array[StatModifier]
 @export var price: int
+@export var single_purchase: bool = false

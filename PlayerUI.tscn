@@ -4,8 +4,10 @@
 [ext_resource type="PackedScene" uid="uid://ds1bavd5npr27" path="res://ConsumableIcon.tscn" id="2_b1whj"]
 [ext_resource type="Resource" uid="uid://dwfk4l8i61e07" path="res://Consumables/SpeedUp.tres" id="3_3tn7b"]
 [ext_resource type="Resource" uid="uid://buret0yledklh" path="res://Consumables/InstantKill.tres" id="4_3tn7b"]
+[ext_resource type="Resource" uid="uid://cfqbp7e7gefjt" path="res://Consumables/PassThrough.tres" id="5_4awr4"]
 [ext_resource type="Script" uid="uid://q56e3kvm665x" path="res://Scripts/BenchPointer.gd" id="5_5mut0"]
 [ext_resource type="Texture2D" uid="uid://qt3r7qniltdo" path="res://Images/GreenUpArrow.png" id="5_50c3i"]
+[ext_resource type="Resource" uid="uid://djkud15laf82" path="res://Consumables/Invincibility.tres" id="6_wu1eu"]
 [ext_resource type="FontFile" uid="uid://dq3hwlqrhhpdd" path="res://Fonts/Vipnagorgialla Bd It.otf" id="7_5yfbw"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qwd5t"]
@@ -151,11 +153,11 @@ data = ExtResource("4_3tn7b")
 
 [node name="Control3" parent="ConsumablesContainer" unique_id=624260382 instance=ExtResource("2_b1whj")]
 layout_mode = 2
-data = ExtResource("4_3tn7b")
+data = ExtResource("5_4awr4")
 
 [node name="Control4" parent="ConsumablesContainer" unique_id=999913940 instance=ExtResource("2_b1whj")]
 layout_mode = 2
-data = ExtResource("3_3tn7b")
+data = ExtResource("6_wu1eu")
 
 [node name="Node2D" type="Node2D" parent="." unique_id=841320276]
 position = Vector2(575, 59)

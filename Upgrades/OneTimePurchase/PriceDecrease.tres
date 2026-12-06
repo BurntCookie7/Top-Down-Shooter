@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3 uid="uid://c0e0p1ga6rnad"]
+
+[ext_resource type="Texture2D" uid="uid://bq5t8q0gxm0c" path="res://Images/Crystals.png" id="1_3texc"]
+[ext_resource type="Script" uid="uid://bd2ql44krcm2" path="res://Resources/StatModifier.gd" id="1_tyi34"]
+[ext_resource type="Script" uid="uid://c524q2ho8bja3" path="res://Resources/UpgradeData.gd" id="2_3texc"]
+
+[sub_resource type="Resource" id="Resource_3texc"]
+script = ExtResource("1_tyi34")
+stat = &"price_mult"
+amount = 0.5
+operation = 2
+metadata/_custom_type_script = "uid://bd2ql44krcm2"
+
+[resource]
+script = ExtResource("2_3texc")
+id = &"PriceDecrease"
+title = "Cupon"
+description = "Items in the shop are half of their original price"
+icon = ExtResource("1_3texc")
+modifiers = Array[ExtResource("1_tyi34")]([SubResource("Resource_3texc")])
+price = 50
+single_purchase = true
+metadata/_custom_type_script = "uid://c524q2ho8bja3"

@@ -1,4 +1,3 @@
-@tool
 extends Control
 @onready var label: Label = $Background/Label
 @onready var icon: TextureRect = $Background/Icon

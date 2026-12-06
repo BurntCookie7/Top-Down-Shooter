@@ -9,6 +9,7 @@
 [ext_resource type="Resource" uid="uid://d1glnbl88ajcy" path="res://Upgrades/GrenadeCapacityUpgrade.tres" id="8_3oc2u"]
 [ext_resource type="Resource" uid="uid://d1yvunobq8ch4" path="res://Upgrades/UpgradeChoiceAmount.tres" id="8_fsc0j"]
 [ext_resource type="Resource" uid="uid://c46qfyq6cstbh" path="res://Upgrades/GemDropMult.tres" id="9_fsc0j"]
+[ext_resource type="Resource" uid="uid://bx5jdp8ws5lmq" path="res://Upgrades/SpeedUp.tres" id="10_45rhh"]
 
 [resource]
 script = ExtResource("1_am5jm")
@@ -19,6 +20,7 @@ ExtResource("5_2s6l3"): 0.25,
 ExtResource("6_cp6el"): 1.0,
 ExtResource("8_3oc2u"): 0.5,
 ExtResource("8_fsc0j"): 0.1,
-ExtResource("9_fsc0j"): 1.5
+ExtResource("9_fsc0j"): 1.5,
+ExtResource("10_45rhh"): 1.0
 })
 metadata/_custom_type_script = "uid://ycumbst7jav1"

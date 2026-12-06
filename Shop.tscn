@@ -9,8 +9,12 @@
 [ext_resource type="FontFile" uid="uid://dq3hwlqrhhpdd" path="res://Fonts/Vipnagorgialla Bd It.otf" id="4_vdbi3"]
 [ext_resource type="Script" uid="uid://co7orclhtquai" path="res://Resources/ConsumableData.gd" id="5_wr8g1"]
 [ext_resource type="Resource" uid="uid://dwfk4l8i61e07" path="res://Consumables/SpeedUp.tres" id="6_bmy5l"]
+[ext_resource type="Resource" uid="uid://cfqbp7e7gefjt" path="res://Consumables/PassThrough.tres" id="7_bmy5l"]
 [ext_resource type="Resource" uid="uid://buret0yledklh" path="res://Consumables/InstantKill.tres" id="7_u5mf3"]
 [ext_resource type="Texture2D" uid="uid://bq5t8q0gxm0c" path="res://Images/Crystals.png" id="7_vdbi3"]
+[ext_resource type="Resource" uid="uid://djkud15laf82" path="res://Consumables/Invincibility.tres" id="8_u5mf3"]
+[ext_resource type="Resource" uid="uid://buuf7ptgio76k" path="res://Drop Tables/SinglePurchaseUpgrades.tres" id="10_u5mf3"]
+[ext_resource type="PackedScene" uid="uid://d1vj1vt2jyk53" path="res://SingleUseButton.tscn" id="11_8rl2n"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g4v7s"]
 bg_color = Color(0.2653605, 0.26536053, 0.26536041, 1)
@@ -30,6 +34,14 @@ border_width_left = 5
 border_color = Color(0.056291647, 0.056291588, 0.056291595, 1)
 corner_radius_top_right = 35
 corner_radius_bottom_right = 35
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_olj3c"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.1, 0.1, 0.1, 0.6)
+corner_detail = 5
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2x7t7"]
 bg_color = Color(0, 0.52156866, 0, 1)
@@ -65,12 +77,32 @@ border_width_right = 4
 border_width_bottom = 4
 border_color = Color(0.12113506, 0.000135464, 0.3460566, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yfn0r"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.1, 0.1, 0.1, 0.6)
+corner_detail = 5
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cv2iv"]
 content_margin_left = 0.0
 content_margin_top = 0.0
 content_margin_right = 0.0
 content_margin_bottom = 0.0
 bg_color = Color(0.1, 0.1, 0.1, 0.6)
+corner_radius_top_left = 5
+corner_radius_bottom_left = 5
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8rl2n"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.1, 0.1, 0.1, 0.6)
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
 corner_detail = 5
 
 [node name="Control" type="Control" unique_id=1973808610 groups=["Persist"]]
@@ -86,7 +118,9 @@ script = ExtResource("1_c0ofq")
 upgrade_button = ExtResource("2_odqjv")
 upgrade_table = ExtResource("3_vdbi3")
 consumable_button = ExtResource("4_cl6py")
-consumable_options = Array[ExtResource("5_wr8g1")]([ExtResource("6_bmy5l"), ExtResource("7_u5mf3"), ExtResource("6_bmy5l"), ExtResource("7_u5mf3")])
+consumable_options = Array[ExtResource("5_wr8g1")]([ExtResource("6_bmy5l"), ExtResource("7_bmy5l"), ExtResource("8_u5mf3"), ExtResource("7_u5mf3")])
+single_purchase_options = ExtResource("10_u5mf3")
+single_purchase_button = ExtResource("11_8rl2n")
 
 [node name="Panel" type="Panel" parent="." unique_id=1496501546]
 layout_mode = 1
@@ -133,12 +167,13 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -97.0
+offset_left = -98.0
 offset_top = -122.5
-offset_right = 102.0
-offset_bottom = 12.5
+offset_right = 103.0
+offset_bottom = 124.5
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_olj3c")
 
 [node name="Description" type="RichTextLabel" parent="Panel/Inspector/Panel" unique_id=1140236667]
 layout_mode = 1
@@ -147,6 +182,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = -1.0
 offset_right = 1.0
+offset_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -197,7 +233,7 @@ offset_right = 120.0
 offset_bottom = 10.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_cv2iv")
+theme_override_styles/panel = SubResource("StyleBoxFlat_yfn0r")
 
 [node name="ScrollContainer" type="ScrollContainer" parent="Panel/Panel" unique_id=1081413195]
 layout_mode = 1
@@ -217,6 +253,7 @@ size_flags_vertical = 4
 [node name="Control" type="HBoxContainer" parent="Panel/Panel/ScrollContainer" unique_id=519183119]
 layout_mode = 2
 theme_override_constants/separation = 152
+alignment = 1
 
 [node name="Buffer" type="Control" parent="Panel/Panel/ScrollContainer/Control" unique_id=242523689]
 visible = false
@@ -248,7 +285,8 @@ size_flags_vertical = 4
 
 [node name="Control" type="HBoxContainer" parent="Panel/Consumables/ScrollContainer" unique_id=508337852]
 layout_mode = 2
-theme_override_constants/separation = 34
+theme_override_constants/separation = 18
+alignment = 1
 
 [node name="Buffer" type="Control" parent="Panel/Consumables/ScrollContainer/Control" unique_id=1955283493]
 layout_mode = 2
@@ -266,7 +304,7 @@ offset_right = -117.0
 offset_bottom = 124.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_cv2iv")
+theme_override_styles/panel = SubResource("StyleBoxFlat_8rl2n")
 
 [node name="ScrollContainer" type="ScrollContainer" parent="Panel/Single Purchase" unique_id=274286585]
 layout_mode = 1
@@ -279,7 +317,8 @@ size_flags_vertical = 4
 
 [node name="Control" type="HBoxContainer" parent="Panel/Single Purchase/ScrollContainer" unique_id=1632803416]
 layout_mode = 2
-theme_override_constants/separation = 34
+theme_override_constants/separation = 53
+alignment = 1
 
 [node name="Buffer" type="Control" parent="Panel/Single Purchase/ScrollContainer/Control" unique_id=930517275]
 layout_mode = 2
@@ -313,19 +352,20 @@ layout_mode = 1
 anchors_preset = 4
 anchor_top = 0.5
 anchor_bottom = 0.5
-offset_top = -42.5
-offset_right = 65.0
-offset_bottom = 22.5
+offset_left = -1.0
+offset_top = -37.5
+offset_right = 64.0
+offset_bottom = 27.5
 grow_vertical = 2
 
 [node name="TextureRect" type="TextureRect" parent="Panel/Gems/Clip" unique_id=908718674]
 clip_contents = true
 layout_mode = 1
-offset_right = 204.0
-offset_bottom = 64.0
-offset_transform_enabled = true
-offset_transform_position = Vector2(-126.57, 0)
+offset_left = 9.0
+offset_right = 177.9375
+offset_bottom = 53.0
 texture = ExtResource("7_vdbi3")
+expand_mode = 1
 stretch_mode = 5
 
 [node name="Label" type="Label" parent="Panel/Gems" unique_id=193112343]

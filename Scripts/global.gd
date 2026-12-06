@@ -43,9 +43,10 @@ var pickup_speed: float = 5.0
 var pickup_amount: int = 1
 var gem_balance: int = 999
 var price_increase_interval: int = 5
+var price_mult: int = 1
 var player_ui = null
 var camera_mode: String = "Locked"
-var equipped_gun: PackedScene
+var equipped_gun: PackedScene = preload("res://PistolArm.tscn")
 var unlocks: Dictionary[StringName, bool] = {
 	"BasicGrenade": true,
 	"BabySpider": false,
@@ -57,6 +58,10 @@ var unlocks: Dictionary[StringName, bool] = {
 var upgrade_prices: Dictionary[StringName, int] = {
 	
 }
+var purchesed_single_purchases: Array[BenchTable] = [
+	
+]
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -65,6 +70,7 @@ func _ready() -> void:
 	else:
 		var config_file = ConfigFile.new()
 		config_file.save(save_path)
+		save_game()
 	load_game()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

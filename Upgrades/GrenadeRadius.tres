@@ -7,7 +7,8 @@
 [sub_resource type="Resource" id="Resource_nglh4"]
 script = ExtResource("1_ehu4n")
 stat = &"grenade_radius"
-amount = 0.1
+amount = 1.1
+operation = 2
 metadata/_custom_type_script = "uid://bd2ql44krcm2"
 
 [resource]
